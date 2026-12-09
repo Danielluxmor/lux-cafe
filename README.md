@@ -1,29 +1,61 @@
-# Lux Cafe – Customer Menu Structure
+# Lux Cafe Online Delivery Management System
 
-This is a structure-only React + Vite starter for the Lux Cafe customer menu task.
+An online food ordering and delivery management system.
 
-All planned folders and component files are created. Components are connected using imports and simple placeholders only. Feature logic and styling have intentionally not been implemented yet so they can be developed and understood one at a time.
+## Technology Stack
 
-## Run
+### Frontend
+- React.js
+- Vite
+- JavaScript
 
-```bash
-npm install
-npm run dev
-```
+### Backend
+- Java
+- Spring Boot
+- Maven
+- Spring Data JPA
 
-## Build check
+### Database
+- MySQL
 
-```bash
-npm run build
-```
+## Developers
 
-## Planned development
+- Frontend Developer: Teammate
+- Backend Developer: Shajahan
+
+## Project Structure
+
+- frontend/ - React customer menu application
+- backend/ - Spring Boot REST API
+
+## Frontend Features
 
 1. Header and page layout
-2. Menu item cards and category tabs
-3. Search, filters and sorting
-4. Customization modal and dynamic pricing
-5. API integration
-6. Loading, error, empty states and responsive styling
+2. Menu item cards
+3. Category tabs
+4. Search and filters
+5. Sorting
+6. Customization modal
+7. Dynamic pricing
+8. API integration
 
-Backend is not configured yet.
+## Backend Features
+
+1. Food Categories API
+2. Food Menu API
+3. Food Search API
+4. Food Filtering API
+5. Food Customization API
+6. Dynamic Price Calculation
+7. Validation
+8. Exception Handling
+9. MySQL Database Integration
+
+## Frontend Setup
+
+Open the frontend folder:
+
+```bash
+cd frontend
+npm install
+npm run dev

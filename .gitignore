@@ -1,5 +1,26 @@
-node_modules
-dist
+# Java
+*.class
+*.jar
+target/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment
 .env
 .env.local
+application-local.properties
+
+# Logs
+*.log
+
+# Node / React
+node_modules/
+dist/
+frontend/dist/
+frontend/build/
+
+# OS
 .DS_Store
+Thumbs.db
