@@ -1,4 +1,3 @@
-
 import { Coffee, Heart, Award } from "lucide-react";
 
 export default function About() {

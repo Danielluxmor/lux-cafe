@@ -1,4 +1,3 @@
-
 export default function FilterSection({
   foodType,
   onFoodTypeChange,
