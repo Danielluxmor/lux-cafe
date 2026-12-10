@@ -51,11 +51,109 @@ An online food ordering and delivery management system.
 8. Exception Handling
 9. MySQL Database Integration
 
+## Prerequisites
+
+Install the following before running the project:
+
+- Node.js and npm
+- Java JDK
+- Apache Maven
+- MySQL Server
+
 ## Frontend Setup
 
 Open the frontend folder:
 
 ```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the frontend:
+
+```bash
 npm run dev
+```
+
+The frontend will run at:
+
+```text
+http://localhost:5173
+```
+
+## Backend Setup
+
+### Step 1: Open the backend folder
+
+```bash
+cd backend
+```
+
+### Step 2: Configure MySQL Database
+
+Make sure MySQL Server is running.
+
+Update your database configuration in:
+
+```text
+src/main/resources/application.properties
+```
+
+Configure your MySQL database name, username, password and connection URL.
+
+### Step 3: Build the Backend
+
+Run:
+
+```bash
+mvn clean install
+```
+
+### Step 4: Start Spring Boot Application
+
+Run:
+
+```bash
+mvn spring-boot:run
+```
+
+The backend API will run at:
+
+```text
+http://localhost:8080
+```
+
+### Step 5: Test Backend
+
+You can test the backend APIs using Postman or PowerShell.
+
+Example:
+
+```text
+http://localhost:8080/api/food-items/available
+```
+
+## Running the Complete Project
+
+Run the frontend and backend in separate terminals.
+
+**Terminal 1 – Backend**
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+**Terminal 2 – Frontend**
+
+```bash
+cd frontend
+npm run dev
+```
+
+Make sure MySQL Server is running before starting the backend.
