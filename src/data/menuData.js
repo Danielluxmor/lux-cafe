@@ -1,3 +1,4 @@
+
 export const menuItems = [
   {
     id: 1,
@@ -7,6 +8,7 @@ export const menuItems = [
     type: "Veg",
     category: "Coffee",
     available: true,
+    popularity: 85,
     image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500",
   },
   {
@@ -17,6 +19,7 @@ export const menuItems = [
     type: "Veg",
     category: "Beverages",
     available: true,
+    popularity: 95,
     image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500",
   },
   {
@@ -27,6 +30,7 @@ export const menuItems = [
     type: "Veg",
     category: "Tea",
     available: true,
+    popularity: 70,
     image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=500",
   },
   {
@@ -37,6 +41,7 @@ export const menuItems = [
     type: "Veg",
     category: "Snacks",
     available: true,
+    popularity: 80,
     image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500",
   },
   {
@@ -47,6 +52,7 @@ export const menuItems = [
     type: "Non-Veg",
     category: "Snacks",
     available: true,
+    popularity: 90,
     image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500",
   },
   {
@@ -57,6 +63,7 @@ export const menuItems = [
     type: "Veg",
     category: "Desserts",
     available: false,
+    popularity: 75,
     image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500",
   },
 ];
