@@ -1,14 +1,18 @@
+
 export default function FilterSection({
-  foodType = "All",
-  onFoodTypeChange = () => {},
-  maxPrice = "All",
-  onMaxPriceChange = () => {},
-  onClearFilters = () => {},
+  foodType,
+  onFoodTypeChange,
+  maxPrice,
+  onMaxPriceChange,
+  onClearFilters,
 }) {
+
   return (
     <div className="filter-section">
+
       <div>
         <label>Food Type:</label>
+
         <select
           value={foodType}
           onChange={(e) => onFoodTypeChange(e.target.value)}
@@ -21,6 +25,7 @@ export default function FilterSection({
 
       <div>
         <label>Price Range:</label>
+
         <select
           value={maxPrice}
           onChange={(e) => onMaxPriceChange(e.target.value)}
@@ -35,6 +40,7 @@ export default function FilterSection({
       <button onClick={onClearFilters}>
         Clear Filters
       </button>
+
     </div>
   );
 }
