@@ -24,3 +24,7 @@ frontend/build/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local database credentials
+application-local.properties
+backend/src/main/resources/application-local.properties
