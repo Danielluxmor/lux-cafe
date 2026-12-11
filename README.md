@@ -20,7 +20,7 @@ An online food ordering and delivery management system.
 
 ## Developers
 
-- Frontend Developer: Teammate
+- Frontend Developer: Daniel A
 - Backend Developer: Shajahan
 
 ## Project Structure
