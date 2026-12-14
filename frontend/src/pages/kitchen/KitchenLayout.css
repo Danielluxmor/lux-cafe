@@ -1,0 +1,170 @@
+
+.kitchen-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8f5f0;
+  color: #3e2b20;
+}
+
+/* Sidebar */
+
+.kitchen-sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: #3e2b20;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 18px;
+}
+
+.kitchen-logo {
+  padding: 5px 10px 30px;
+  border-bottom: 1px solid #604a3b;
+}
+
+.kitchen-logo h2 {
+  font-size: 23px;
+  letter-spacing: 3px;
+}
+
+.kitchen-logo p {
+  color: #c9aa83;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* Navigation */
+
+.kitchen-nav {
+  margin-top: 30px;
+}
+
+.kitchen-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  color: #e8ddd2;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.kitchen-nav a:hover {
+  background: #60432f;
+}
+
+.kitchen-nav a.active {
+  background: #795538;
+  color: #fff;
+  font-weight: 600;
+}
+
+.kitchen-sidebar-footer {
+  margin-top: auto;
+  padding: 20px 10px 5px;
+  border-top: 1px solid #604a3b;
+  color: #c9aa83;
+  font-size: 12px;
+}
+
+/* Main Content */
+
+.kitchen-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Topbar */
+
+.kitchen-topbar {
+  min-height: 75px;
+  background: #fff;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.kitchen-topbar h3 {
+  font-size: 18px;
+}
+
+.kitchen-topbar p {
+  color: #89796d;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* User Information */
+
+.kitchen-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kitchen-user-icon {
+  width: 40px;
+  height: 40px;
+  background: #f5eadc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+}
+
+.kitchen-user strong {
+  font-size: 13px;
+}
+
+.kitchen-user p {
+  font-size: 11px;
+  color: #89796d;
+  margin-top: 3px;
+}
+
+/* Page Content */
+
+.kitchen-content {
+  padding: 25px;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+  .kitchen-layout {
+    flex-direction: column;
+  }
+
+  .kitchen-sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .kitchen-logo {
+    padding-bottom: 15px;
+  }
+
+  .kitchen-nav {
+    margin-top: 15px;
+  }
+
+  .kitchen-sidebar-footer {
+    display: none;
+  }
+
+  .kitchen-topbar {
+    padding: 15px;
+  }
+
+  .kitchen-content {
+    padding: 15px;
+  }
+}

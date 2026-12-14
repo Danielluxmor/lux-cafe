@@ -1,0 +1,184 @@
+
+.kitchen-orders {
+  color: #3e2b20;
+}
+
+.kitchen-orders-header {
+  margin-bottom: 25px;
+}
+
+.kitchen-orders-header h2 {
+  font-size: 26px;
+  margin-bottom: 7px;
+}
+
+.kitchen-orders-header p {
+  color: #89796d;
+  font-size: 14px;
+}
+
+/* Kitchen Statistics */
+
+.kitchen-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.kitchen-stat-card {
+  background: #fff;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #a8794d;
+}
+
+.kitchen-stat-card h3 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.kitchen-stat-card p {
+  color: #89796d;
+  font-size: 14px;
+}
+
+/* Empty State */
+
+.kitchen-empty {
+  background: #fff;
+  padding: 55px 20px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.kitchen-empty p {
+  color: #89796d;
+  margin-top: 8px;
+}
+
+/* Order Cards */
+
+.kitchen-order-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.kitchen-order-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.kitchen-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.kitchen-order-top h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.kitchen-order-top p,
+.kitchen-order-date {
+  color: #89796d;
+  font-size: 13px;
+}
+
+.kitchen-order-date {
+  margin: 14px 0 18px;
+}
+
+/* Status */
+
+.kitchen-status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #fff0d5;
+  color: #95651e;
+}
+
+.kitchen-status.preparing {
+  background: #e5efff;
+  color: #315e9b;
+}
+
+.kitchen-status.ready {
+  background: #e2f5e8;
+  color: #287443;
+}
+
+.kitchen-status.completed {
+  background: #e8e8e8;
+  color: #555;
+}
+
+/* Food Items */
+
+.kitchen-food-items {
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+}
+
+.kitchen-food-items h4 {
+  margin-bottom: 10px;
+}
+
+.kitchen-food-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  font-size: 14px;
+}
+
+/* Action Buttons */
+
+.kitchen-order-action {
+  margin-top: 18px;
+}
+
+.kitchen-order-action button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  background: #68452e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.kitchen-order-action button:hover {
+  background: #4b3020;
+}
+
+.kitchen-ready {
+  background: #e2f5e8;
+  color: #287443;
+  padding: 12px;
+  text-align: center;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+  .kitchen-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .kitchen-order-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,100 @@
+
+.waiter-dashboard {
+  width: 100%;
+}
+
+.dashboard-welcome {
+  margin-bottom: 25px;
+}
+
+.dashboard-welcome h2 {
+  color: #30231b;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.dashboard-welcome p {
+  color: #888;
+  font-size: 14px;
+}
+
+.waiter-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.waiter-stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.stat-info p {
+  color: #888;
+  font-size: 13px;
+}
+
+.stat-info h2 {
+  color: #30231b;
+  font-size: 28px;
+  margin: 10px 0 0;
+}
+
+.stat-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 22px;
+}
+
+.stat-icon.brown {
+  background: #f2e5d8;
+}
+
+.stat-icon.green {
+  background: #e1f4e7;
+}
+
+.stat-icon.orange {
+  background: #fff0dc;
+}
+
+.stat-icon.blue {
+  background: #e4efff;
+}
+
+.waiter-activity {
+  background: white;
+  padding: 25px;
+  margin-top: 25px;
+  border-radius: 12px;
+}
+
+.waiter-activity h3 {
+  color: #30231b;
+  margin-bottom: 10px;
+}
+
+.waiter-activity p {
+  color: #888;
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  .waiter-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .waiter-stats {
+    grid-template-columns: 1fr;
+  }
+}

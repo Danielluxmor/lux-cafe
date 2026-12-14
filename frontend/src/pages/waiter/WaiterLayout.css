@@ -1,0 +1,168 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.waiter-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8f7f4;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+.waiter-sidebar {
+  width: 250px;
+  background: #241b16;
+  color: white;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.waiter-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 45px;
+}
+
+.waiter-brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.waiter-brand h2 {
+  font-size: 22px;
+  color: #e9bd83;
+}
+
+.sidebar-label {
+  font-size: 11px;
+  color: #a99a8e;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+}
+
+.waiter-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.waiter-nav a {
+  text-decoration: none;
+  color: #ddd2c9;
+  padding: 13px 15px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.waiter-nav a:hover,
+.waiter-nav a.active {
+  background: #9a6740;
+  color: white;
+}
+
+.waiter-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 1px solid #514238;
+  font-size: 13px;
+}
+
+.waiter-sidebar-bottom span {
+  color: #c7a27e;
+}
+
+/* Main */
+.waiter-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.waiter-header {
+  min-height: 90px;
+  background: white;
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee5dc;
+}
+
+.waiter-header h2 {
+  margin: 0 0 5px;
+  color: #30231b;
+}
+
+.waiter-header p {
+  margin: 0;
+  color: #888;
+  font-size: 13px;
+}
+
+.waiter-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.waiter-avatar {
+  width: 38px;
+  height: 38px;
+  background: #9a6740;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.waiter-content {
+  padding: 30px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .waiter-sidebar {
+    width: 180px;
+    padding: 20px 10px;
+  }
+
+  .waiter-header {
+    padding: 15px;
+  }
+
+  .waiter-content {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 500px) {
+  .waiter-layout {
+    flex-direction: column;
+  }
+
+  .waiter-sidebar {
+    width: 100%;
+  }
+
+  .waiter-brand {
+    margin-bottom: 20px;
+  }
+
+  .waiter-nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .waiter-nav a {
+    white-space: nowrap;
+  }
+
+  .waiter-sidebar-bottom {
+    display: none;
+  }
+}
