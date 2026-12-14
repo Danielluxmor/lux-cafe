@@ -1,16 +1,32 @@
+
 import "./App.css";
 import { useState } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import Header from "./components/Header";
+import Home from "./pages/Home";
 import MenuPage from "./pages/MenuPage";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Cart from "./components/Cart";
 
+// Admin imports
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminLayout from "./pages/admin/AdminLayout";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import FoodManagement from "./pages/admin/FoodManagement";
+import CategoryManagement from "./pages/admin/CategoryManagement";
+import OrderManagement from "./pages/admin/OrderManagement";
+import PaymentHistory from "./pages/admin/PaymentHistory";
+import CustomerManagement from "./pages/admin/CustomerManagement";
+import ReportsAnalytics from "./pages/admin/ReportsAnalytics";
+import Settings from "./pages/admin/Settings";
+
 export default function App() {
   const [cartItems, setCartItems] = useState([]);
   const [showCart, setShowCart] = useState(false);
 
+  // Add item to cart
   const handleAddToCart = (item) => {
     const newItem = {
       ...item,
@@ -19,12 +35,10 @@ export default function App() {
       quantity: 1,
     };
 
-    setCartItems((previousItems) => [
-      ...previousItems,
-      newItem,
-    ]);
+    setCartItems((previousItems) => [...previousItems, newItem]);
   };
 
+  // Increase quantity
   const handleIncrease = (cartId) => {
     setCartItems((previousItems) =>
       previousItems.map((item) =>
@@ -35,6 +49,7 @@ export default function App() {
     );
   };
 
+  // Decrease quantity
   const handleDecrease = (cartId) => {
     setCartItems((previousItems) =>
       previousItems
@@ -47,73 +62,83 @@ export default function App() {
     );
   };
 
+  // Remove item
   const handleRemove = (cartId) => {
     setCartItems((previousItems) =>
       previousItems.filter((item) => item.cartId !== cartId)
     );
   };
 
+  // Clear cart
   const handleClearCart = () => {
     setCartItems([]);
   };
 
+  // Total cart count
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
   return (
-    <>
-      <Header
-        onCartClick={() => setShowCart(true)}
-        cartCount={cartCount}
+    <Routes>
+      {/* Customer Website */}
+      <Route
+        path="/"
+        element={
+          <>
+            <Header
+              onCartClick={() => setShowCart(true)}
+              cartCount={cartCount}
+            />
+
+            <Home />
+
+            <MenuPage onAddToCart={handleAddToCart} />
+
+            <About />
+
+            <Contact />
+
+            {showCart && (
+              <Cart
+                cartItems={cartItems}
+                onClose={() => setShowCart(false)}
+                onIncrease={handleIncrease}
+                onDecrease={handleDecrease}
+                onRemove={handleRemove}
+                onClear={handleClearCart}
+              />
+            )}
+          </>
+        }
       />
 
-      <section
-        id="home"
-        className="home-section"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
-            url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1920")
-          `,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          color: "white",
-        }}
+      {/* Admin Login */}
+      <Route
+        path="/admin/login"
+        element={<AdminLogin />}
+      />
+
+      {/* Admin Layout and Pages */}
+      <Route
+        path="/admin"
+        element={<AdminLayout />}
       >
-        <p style={{ color: "#f5d6b8", letterSpacing: "4px" }}>
-          WELCOME TO LUX CAFE
-        </p>
-
-        <h1 style={{ color: "white", fontSize: "52px" }}>
-          Every Cup Tells a Story.
-        </h1>
-
-        <p style={{ color: "#f5f0eb", fontSize: "18px" }}>
-          Fresh Coffee. Delicious Food. Cozy Moments.
-        </p>
-
-        <a href="#menu">Explore Our Menu</a>
-      </section>
-
-      <MenuPage
-        onAddToCart={handleAddToCart}
-      />
-
-      <About />
-      <Contact />
-
-      {showCart && (
-        <Cart
-          cartItems={cartItems}
-          onClose={() => setShowCart(false)}
-          onIncrease={handleIncrease}
-          onDecrease={handleDecrease}
-          onRemove={handleRemove}
-          onClear={handleClearCart}
+        <Route
+          index
+          element={<Navigate to="dashboard" replace />}
         />
-      )}
-    </>
+
+        <Route path="dashboard" element={<AdminDashboard />} />
+        <Route path="foods" element={<FoodManagement />} />
+        <Route path="categories" element={<CategoryManagement />} />
+        <Route path="orders" element={<OrderManagement />} />
+        <Route path="payments" element={<PaymentHistory />} />
+        <Route path="customers" element={<CustomerManagement />} />
+        <Route path="reports" element={<ReportsAnalytics />} />
+        <Route path="settings" element={<Settings />} />
+      </Route>
+    </Routes>
   );
 }

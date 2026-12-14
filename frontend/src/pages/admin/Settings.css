@@ -1,0 +1,130 @@
+
+/* Settings Page */
+.settings-page {
+  width: 100%;
+  min-width: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.settings-header {
+  margin-bottom: 30px;
+}
+
+.settings-header h1 {
+  color: #4b2e24;
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.settings-header p {
+  color: #777;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Message */
+.settings-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background: #f8f3ef;
+  color: #4b2e24;
+  font-size: 14px;
+}
+
+.settings-message button {
+  border: none;
+  background: transparent;
+  color: #4b2e24;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Settings Cards */
+.settings-card {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+  max-width: 750px;
+}
+
+.settings-card h2 {
+  color: #4b2e24;
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.settings-card > p {
+  color: #888;
+  font-size: 13px;
+  margin: 0 0 25px;
+}
+
+/* Forms */
+.settings-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-card label {
+  color: #444;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.settings-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.settings-card input:focus {
+  border-color: #8b5e3c;
+}
+
+/* Buttons */
+.settings-card form button {
+  width: fit-content;
+  padding: 12px 22px;
+  margin-top: 15px;
+  background: #6f4632;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.settings-card form button:hover {
+  background: #4b2e24;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .settings-header h1 {
+    font-size: 23px;
+  }
+
+  .settings-card {
+    padding: 20px;
+  }
+
+  .settings-card form button {
+    width: 100%;
+  }
+}

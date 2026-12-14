@@ -1,0 +1,87 @@
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f0eb;
+  padding: 20px;
+}
+
+.admin-login-form {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-login-form h1 {
+  color: #4b2e24;
+  text-align: center;
+  margin: 0;
+}
+
+.admin-login-form p {
+  color: #777;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.admin-login-form label {
+  font-weight: 600;
+  color: #4b2e24;
+}
+
+.admin-login-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+}
+
+.admin-login-form input:focus {
+  border-color: #8b5e3c;
+}
+
+.admin-login-form button[type="submit"] {
+  padding: 13px;
+  background: #6f4632;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.admin-login-form button[type="submit"]:hover {
+  background: #4b2e24;
+}
+.admin-login-form > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0 12px;
+}
+
+.admin-login-form > div:focus-within {
+  border-color: #8b5e3c;
+}
+
+.admin-login-form > div input {
+  border: none;
+  outline: none;
+  min-width: 0;
+}
+
+.admin-login-form > div button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}

@@ -1,0 +1,128 @@
+
+/* Dashboard Page */
+.dashboard-page {
+  width: 100%;
+  min-width: 0;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+/* Dashboard Header */
+.admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.admin-topbar h1 {
+  color: #4b2e24;
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.admin-topbar p {
+  color: #777;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 35px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #b77942;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card h3 {
+  color: #777;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 15px;
+}
+
+.dashboard-card h2 {
+  color: #4b2e24;
+  font-size: 30px;
+  margin: 0;
+}
+
+/* Recent Orders */
+.recent-orders {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+}
+
+.recent-orders h2 {
+  color: #4b2e24;
+  font-size: 20px;
+  margin: 0 0 20px;
+}
+
+.recent-orders table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 550px;
+}
+
+.recent-orders th,
+.recent-orders td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.recent-orders th {
+  color: #4b2e24;
+  background: #f8f3ef;
+  font-weight: 600;
+}
+
+.recent-orders td {
+  color: #555;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-topbar h1 {
+    font-size: 23px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .dashboard-card {
+    padding: 20px;
+  }
+
+  .recent-orders {
+    padding: 15px;
+  }
+}

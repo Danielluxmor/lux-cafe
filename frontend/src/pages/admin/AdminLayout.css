@@ -1,0 +1,125 @@
+
+/* Main Admin Layout */
+.admin-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f6fa;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 260px;
+  min-width: 260px;
+  min-height: 100vh;
+  background: #263238;
+  color: white;
+  padding: 25px 15px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Brand */
+.admin-brand {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.admin-brand h2 {
+  font-size: 23px;
+  margin: 0;
+  color: #ffffff;
+}
+
+.admin-brand p {
+  color: #b0bec5;
+  font-size: 12px;
+  margin-top: 7px;
+  letter-spacing: 1px;
+}
+
+/* Navigation */
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-heading {
+  color: #90a4ae;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  margin: 20px 10px 8px;
+}
+
+.admin-sidebar nav a,
+.admin-sidebar-footer a {
+  display: block;
+  color: #dce3e6;
+  text-decoration: none;
+  padding: 13px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.admin-sidebar nav a:hover,
+.admin-sidebar-footer a:hover {
+  background: #3d5059;
+  color: white;
+  transform: translateX(3px);
+}
+
+.admin-sidebar nav a.active {
+  background: #b77942;
+  color: white;
+  font-weight: 600;
+}
+
+/* Sidebar Footer */
+.admin-sidebar-footer {
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 1px solid #455a64;
+}
+
+/* Main Content */
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+/* Responsive Design */
+@media (max-width: 650px) {
+  .admin-dashboard {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+  }
+
+  .admin-nav {
+    gap: 5px;
+  }
+
+  .admin-sidebar nav a,
+  .admin-sidebar-footer a {
+    padding: 10px;
+  }
+
+  .admin-sidebar-footer {
+    margin-top: 15px;
+  }
+
+  .admin-main {
+    padding: 15px;
+  }
+}
