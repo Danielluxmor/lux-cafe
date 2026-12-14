@@ -1892,3 +1892,78 @@ html {
   font-weight: 600;
   letter-spacing: 0.3px;
 }
+/* DESKTOP NAVBAR FIX */
+
+@media (min-width: 769px) {
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .logo-link {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .nav-menu {
+    display: contents;
+  }
+
+  .nav-menu nav {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 38px;
+  }
+
+  .nav-menu .cart-button {
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* MOBILE NAVBAR */
+
+@media (max-width: 768px) {
+  .header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-menu nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .nav-menu .cart-button {
+    width: 80%;
+  }
+}

@@ -18,8 +18,10 @@ export default function AdminLayout() {
           <NavLink to="/admin/categories">🗂️ Category Management</NavLink>
           <NavLink to="/admin/foods">🍔 Food Management</NavLink>
           <NavLink to="/admin/orders">🛒 Order Management</NavLink>
-          <NavLink to="/admin/payments">💳 Payment History</NavLink>
           <NavLink to="/admin/customers">👥 Customer Management</NavLink>
+          <NavLink to="/admin/employees">👥 Employee Management</NavLink>
+          <NavLink to="/admin/payments">💳 Payment History</NavLink>
+          {/* <NavLink to="/admin/customers">👥 Customer Management</NavLink> */}
 
           <p className="nav-heading">ANALYSIS</p>
           <NavLink to="/admin/reports">📈 Reports & Analytics</NavLink>

@@ -17,6 +17,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import FoodManagement from "./pages/admin/FoodManagement";
 import CategoryManagement from "./pages/admin/CategoryManagement";
 import OrderManagement from "./pages/admin/OrderManagement";
+import EmployeeManagement from "./pages/admin/EmployeeManagement";
 import PaymentHistory from "./pages/admin/PaymentHistory";
 import CustomerManagement from "./pages/admin/CustomerManagement";
 import ReportsAnalytics from "./pages/admin/ReportsAnalytics";
@@ -134,6 +135,7 @@ export default function App() {
         <Route path="foods" element={<FoodManagement />} />
         <Route path="categories" element={<CategoryManagement />} />
         <Route path="orders" element={<OrderManagement />} />
+        <Route path="employees" element={<EmployeeManagement />} />
         <Route path="payments" element={<PaymentHistory />} />
         <Route path="customers" element={<CustomerManagement />} />
         <Route path="reports" element={<ReportsAnalytics />} />
