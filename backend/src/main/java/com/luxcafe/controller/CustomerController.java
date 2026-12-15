@@ -19,7 +19,20 @@ public class CustomerController {
         this.customerService = customerService;
     }
 
-    // CREATE CUSTOMER
+    // PUBLIC CUSTOMER REGISTRATION
+    @PostMapping("/register")
+    public ResponseEntity<Customer> registerCustomer(
+            @RequestBody Customer customer) {
+
+        Customer savedCustomer =
+                customerService.createCustomer(customer);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(savedCustomer);
+    }
+
+    // CREATE CUSTOMER (PROTECTED)
     @PostMapping
     public ResponseEntity<Customer> createCustomer(
             @RequestBody Customer customer) {
