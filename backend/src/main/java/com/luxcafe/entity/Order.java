@@ -2,6 +2,7 @@ package com.luxcafe.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -26,11 +27,18 @@ public class Order {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    // RESTAURANT TABLE RELATIONSHIP
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "table_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private RestaurantTable restaurantTable;
+
     public Order() {
     }
 
     @PrePersist
     public void onCreate() {
+
         createdAt = LocalDateTime.now();
 
         if (orderStatus == null) {
@@ -80,5 +88,13 @@ public class Order {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public RestaurantTable getRestaurantTable() {
+        return restaurantTable;
+    }
+
+    public void setRestaurantTable(RestaurantTable restaurantTable) {
+        this.restaurantTable = restaurantTable;
     }
 }

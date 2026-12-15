@@ -1,6 +1,9 @@
 package com.luxcafe.entity;
 
+import com.luxcafe.enums.OrderItemStatus;
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.math.BigDecimal;
 
 @Entity
@@ -12,8 +15,9 @@ public class OrderItem {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "order_id", nullable = false)
-    private Order order;
+@JoinColumn(name = "order_id", nullable = false)
+@JsonIgnore
+private Order order;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "food_item_id", nullable = false)
@@ -28,7 +32,18 @@ public class OrderItem {
     @Column(nullable = false)
     private BigDecimal subtotal;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "item_status", nullable = false, length = 20)
+    private OrderItemStatus itemStatus;
+
     public OrderItem() {
+    }
+
+    @PrePersist
+    public void onCreate() {
+        if (itemStatus == null) {
+            itemStatus = OrderItemStatus.PENDING;
+        }
     }
 
     public Long getId() {
@@ -77,5 +92,13 @@ public class OrderItem {
 
     public void setSubtotal(BigDecimal subtotal) {
         this.subtotal = subtotal;
+    }
+
+    public OrderItemStatus getItemStatus() {
+        return itemStatus;
+    }
+
+    public void setItemStatus(OrderItemStatus itemStatus) {
+        this.itemStatus = itemStatus;
     }
 }

@@ -21,20 +21,24 @@ public class OrderController {
         this.orderService = orderService;
     }
 
+    // CREATE TAKEAWAY OR DINE-IN ORDER
     @PostMapping
     public ResponseEntity<Order> createOrder(
+            @RequestParam(required = false) Long tableId,
             @RequestBody List<OrderItem> items) {
 
-        Order order = orderService.createOrder(items);
+        Order order = orderService.createOrder(items, tableId);
 
         return new ResponseEntity<>(order, HttpStatus.CREATED);
     }
 
+    // GET ALL ORDERS
     @GetMapping
     public ResponseEntity<List<Order>> getAllOrders() {
         return ResponseEntity.ok(orderService.getAllOrders());
     }
 
+    // GET ORDER BY ID
     @GetMapping("/{id}")
     public ResponseEntity<Order> getOrderById(
             @PathVariable Long id) {
@@ -42,6 +46,7 @@ public class OrderController {
         return ResponseEntity.ok(orderService.getOrderById(id));
     }
 
+    // UPDATE ORDER STATUS
     @PutMapping("/{id}/status")
     public ResponseEntity<Order> updateOrderStatus(
             @PathVariable Long id,
@@ -53,6 +58,7 @@ public class OrderController {
         return ResponseEntity.ok(order);
     }
 
+    // CANCEL ORDER
     @PutMapping("/{id}/cancel")
     public ResponseEntity<String> cancelOrder(
             @PathVariable Long id) {

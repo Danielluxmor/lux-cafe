@@ -3,6 +3,8 @@ package com.luxcafe.controller;
 import com.luxcafe.entity.Payment;
 import com.luxcafe.service.PaymentService;
 
+import jakarta.validation.constraints.NotBlank;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,24 +23,34 @@ public class PaymentController {
         this.paymentService = paymentService;
     }
 
-    // Create Payment
+    // CREATE PAYMENT
     @PostMapping
     public ResponseEntity<Payment> createPayment(
             @RequestBody Map<String, String> request) {
 
-        Long orderId = Long.valueOf(request.get("orderId"));
+        if (request.get("orderId") == null ||
+                request.get("amount") == null) {
 
-        BigDecimal amount =
-                new BigDecimal(request.get("amount"));
+            throw new IllegalArgumentException(
+                    "Order ID and amount are required");
+        }
 
-        String paymentMethod = request.get("paymentMethod");
-        String transactionId = request.get("transactionId");
+        Long orderId;
+        BigDecimal amount;
+
+        try {
+            orderId = Long.valueOf(request.get("orderId"));
+            amount = new BigDecimal(request.get("amount"));
+        } catch (NumberFormatException exception) {
+            throw new IllegalArgumentException(
+                    "Invalid order ID or payment amount");
+        }
 
         Payment payment = paymentService.createPayment(
                 orderId,
                 amount,
-                paymentMethod,
-                transactionId
+                request.get("paymentMethod"),
+                request.get("transactionId")
         );
 
         return ResponseEntity
@@ -46,7 +58,7 @@ public class PaymentController {
                 .body(payment);
     }
 
-    // Get All Payments
+    // GET ALL PAYMENTS
     @GetMapping
     public ResponseEntity<List<Payment>> getAllPayments() {
 
@@ -55,7 +67,7 @@ public class PaymentController {
         );
     }
 
-    // Get Payment By ID
+    // GET PAYMENT BY ID
     @GetMapping("/{id}")
     public ResponseEntity<Payment> getPaymentById(
             @PathVariable Long id) {
@@ -65,7 +77,7 @@ public class PaymentController {
         );
     }
 
-    // Get Payments By Order ID
+    // GET PAYMENTS BY ORDER ID
     @GetMapping("/order/{orderId}")
     public ResponseEntity<List<Payment>> getPaymentsByOrderId(
             @PathVariable Long orderId) {
@@ -75,17 +87,15 @@ public class PaymentController {
         );
     }
 
-    // Update Payment Status
+    // UPDATE PAYMENT STATUS
     @PutMapping("/{id}/status")
     public ResponseEntity<Payment> updatePaymentStatus(
             @PathVariable Long id,
             @RequestBody Map<String, String> request) {
 
-        String status = request.get("status");
-
         Payment payment = paymentService.updatePaymentStatus(
                 id,
-                status
+                request.get("status")
         );
 
         return ResponseEntity.ok(payment);
