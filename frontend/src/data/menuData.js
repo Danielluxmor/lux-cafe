@@ -1,3 +1,4 @@
+
 export const menuItems = [
   {
     id: 1,
@@ -8,6 +9,8 @@ export const menuItems = [
     category: "Coffee",
     available: true,
     popularity: 85,
+    rating: 4.8,
+    reviews: 124,
     image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500",
   },
   {
@@ -19,6 +22,8 @@ export const menuItems = [
     category: "Beverages",
     available: true,
     popularity: 95,
+    rating: 4.7,
+    reviews: 98,
     image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500",
   },
   {
@@ -30,6 +35,8 @@ export const menuItems = [
     category: "Tea",
     available: true,
     popularity: 70,
+    rating: 4.5,
+    reviews: 76,
     image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=500",
   },
   {
@@ -41,6 +48,8 @@ export const menuItems = [
     category: "Snacks",
     available: true,
     popularity: 80,
+    rating: 4.6,
+    reviews: 85,
     image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500",
   },
   {
@@ -52,6 +61,8 @@ export const menuItems = [
     category: "Snacks",
     available: true,
     popularity: 90,
+    rating: 4.9,
+    reviews: 156,
     image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500",
   },
   {
@@ -63,9 +74,10 @@ export const menuItems = [
     category: "Desserts",
     available: false,
     popularity: 75,
+    rating: 4.7,
+    reviews: 92,
     image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500",
   },
-
   {
     id: 7,
     name: "Espresso",
@@ -75,6 +87,8 @@ export const menuItems = [
     category: "Coffee",
     available: true,
     popularity: 88,
+    rating: 4.6,
+    reviews: 68,
     image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500",
   },
   {
@@ -86,6 +100,8 @@ export const menuItems = [
     category: "Coffee",
     available: true,
     popularity: 86,
+    rating: 4.8,
+    reviews: 112,
     image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500",
   },
   {
@@ -97,6 +113,8 @@ export const menuItems = [
     category: "Tea",
     available: true,
     popularity: 72,
+    rating: 4.4,
+    reviews: 54,
     image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500",
   },
   {
@@ -108,6 +126,8 @@ export const menuItems = [
     category: "Tea",
     available: true,
     popularity: 75,
+    rating: 4.5,
+    reviews: 63,
     image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=500",
   },
   {
@@ -119,18 +139,22 @@ export const menuItems = [
     category: "Beverages",
     available: true,
     popularity: 86,
+    rating: 4.7,
+    reviews: 89,
     image: "https://images.unsplash.com/photo-1553787499-6f9133860278?w=500",
   },
   {
-  id: 12,
-  name: "Mango Milkshake",
-  description: "Creamy milkshake made with fresh mango.",
-  price: 130,
-  type: "Veg",
-  category: "Beverages",
-  available: true,
-  popularity: 89,
-  image: "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=500",
+    id: 12,
+    name: "Mango Milkshake",
+    description: "Creamy milkshake made with fresh mango.",
+    price: 130,
+    type: "Veg",
+    category: "Beverages",
+    available: true,
+    popularity: 89,
+    rating: 4.8,
+    reviews: 105,
+    image: "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=500",
   },
   {
     id: 13,
@@ -141,6 +165,8 @@ export const menuItems = [
     category: "Snacks",
     available: true,
     popularity: 91,
+    rating: 4.9,
+    reviews: 145,
     image: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500",
   },
   {
@@ -152,6 +178,8 @@ export const menuItems = [
     category: "Snacks",
     available: true,
     popularity: 84,
+    rating: 4.6,
+    reviews: 72,
     image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500",
   },
   {
@@ -163,6 +191,8 @@ export const menuItems = [
     category: "Snacks",
     available: true,
     popularity: 93,
+    rating: 4.9,
+    reviews: 178,
     image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500",
   },
   {
@@ -174,6 +204,8 @@ export const menuItems = [
     category: "Snacks",
     available: true,
     popularity: 87,
+    rating: 4.7,
+    reviews: 110,
     image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=500",
   },
   {
@@ -185,6 +217,8 @@ export const menuItems = [
     category: "Desserts",
     available: true,
     popularity: 90,
+    rating: 4.8,
+    reviews: 132,
     image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500",
   },
   {
@@ -196,6 +230,8 @@ export const menuItems = [
     category: "Desserts",
     available: true,
     popularity: 85,
+    rating: 4.5,
+    reviews: 67,
     image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500",
   },
   {
@@ -207,6 +243,8 @@ export const menuItems = [
     category: "Desserts",
     available: true,
     popularity: 83,
+    rating: null,
+    reviews: 0,
     image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500",
   },
   {
@@ -218,6 +256,8 @@ export const menuItems = [
     category: "Beverages",
     available: true,
     popularity: 94,
+    rating: 4.9,
+    reviews: 164,
     image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500",
   },
   {
@@ -229,6 +269,8 @@ export const menuItems = [
     category: "Snacks",
     available: true,
     popularity: 88,
+    rating: 4.7,
+    reviews: 96,
     image: "https://images.unsplash.com/photo-1562967914-608f82629710?w=500",
   },
 ];

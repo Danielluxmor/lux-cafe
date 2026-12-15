@@ -1,5 +1,6 @@
-
+import "./Header.css";
 import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 
 function Header({ onCartClick, cartCount = 0 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -8,14 +9,14 @@ function Header({ onCartClick, cartCount = 0 }) {
 
   return (
     <header className="header">
-      <a href="#home" className="logo-link" onClick={closeMenu}>
+      <Link to="/" className="logo-link" onClick={closeMenu}>
         <img
           src="/lux-cafe-icon.png"
           alt="Lux Cafe Logo"
           className="navbar-logo"
         />
         <h2>Lux Cafe</h2>
-      </a>
+      </Link>
 
       <button
         className="menu-toggle"
@@ -28,20 +29,22 @@ function Header({ onCartClick, cartCount = 0 }) {
 
       <div className={`nav-menu ${menuOpen ? "open" : ""}`}>
         <nav>
-          <a href="#home" onClick={closeMenu}>Home</a>
-          <a href="#menu" onClick={closeMenu}>Menu</a>
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#contact" onClick={closeMenu}>Contact</a>
+          <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
+          <NavLink to="/menu" onClick={closeMenu}>Menu</NavLink>
+          <NavLink to="/about" onClick={closeMenu}>About</NavLink>
+          <NavLink to="/contact" onClick={closeMenu}>Contact</NavLink>
         </nav>
 
         <button
           className="cart-button"
           onClick={() => {
             closeMenu();
-            onCartClick();
+            onCartClick?.();
           }}
         >
-          🛒 Cart ({cartCount})
+          <span>🛒</span>
+          <span>Cart</span>
+          <span className="cart-count">{cartCount}</span>
         </button>
       </div>
     </header>

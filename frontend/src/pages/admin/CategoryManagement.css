@@ -1,4 +1,8 @@
-/* Category Page */
+
+/* ==============================
+   CATEGORY PAGE
+============================== */
+
 .category-page {
   width: 100%;
   min-width: 0;
@@ -22,7 +26,10 @@
   margin: 0;
 }
 
-/* Category Form */
+/* ==============================
+   CATEGORY FORM
+============================== */
+
 .category-form {
   background: #fff;
   padding: 25px;
@@ -94,52 +101,96 @@
   background: #555;
 }
 
-/* Category Table */
+/* ==============================
+   CATEGORY LIST
+============================== */
+
 .category-list {
   background: white;
   padding: 25px;
   border-radius: 12px;
-  overflow-x: auto;
   box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
 }
 
-.category-table {
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+/* Category Card */
+.category-card {
+  background: #fff;
+  border: 1px solid #eee5df;
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+}
+
+/* Category Image */
+.category-card-image {
   width: 100%;
-  min-width: 650px;
-  border-collapse: collapse;
+  height: 170px;
+  overflow: hidden;
+  background: #f5eee9;
 }
 
-.category-table th,
-.category-table td {
-  padding: 15px;
-  text-align: left;
-  border-bottom: 1px solid #eee;
-  font-size: 14px;
+.category-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
 }
 
-.category-table th {
-  background: #f8f3ef;
+.category-card:hover .category-card-image img {
+  transform: scale(1.06);
+}
+
+/* Category Content */
+.category-card-content {
+  padding: 17px;
+}
+
+.category-card-content h3 {
   color: #4b2e24;
-  font-weight: 600;
+  font-size: 18px;
+  margin: 0 0 8px;
 }
 
-.category-table td {
-  color: #555;
+.category-card-content p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 38px;
+  margin: 0 0 16px;
 }
 
-.category-table tbody tr:hover {
-  background: #fdfaf8;
+/* ==============================
+   ACTION BUTTONS
+============================== */
+
+.category-card-actions {
+  display: flex;
+  gap: 10px;
 }
 
-/* Action Buttons */
 .edit-category-btn,
 .delete-category-btn {
-  padding: 8px 13px;
+  flex: 1;
+  padding: 9px 13px;
   border: none;
   border-radius: 6px;
   color: white;
   cursor: pointer;
-  margin-right: 8px;
   font-size: 13px;
   transition: background 0.3s ease;
 }
@@ -166,7 +217,16 @@
   padding: 15px 0;
 }
 
-/* Responsive */
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 900px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 768px) {
   .category-form,
   .category-list {
@@ -175,6 +235,16 @@
 
   .category-page .admin-topbar h1 {
     font-size: 23px;
+  }
+}
+
+@media (max-width: 550px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-card-image {
+    height: 190px;
   }
 }
 

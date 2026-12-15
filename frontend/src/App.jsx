@@ -1,18 +1,27 @@
 
-import { useState } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import {
+  Routes,
+  Route,
+  Navigate,
+  Outlet,
+  useLocation,
+} from "react-router-dom";
+
 import "./App.css";
 
 import { OrderProvider } from "./pages/waiter/OrderContext";
 
-// Customer pages
+// Customer components
 import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Cart from "./components/Cart";
+
+// Customer pages
 import Home from "./pages/Home";
 import MenuPage from "./pages/MenuPage";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-import Cart from "./components/Cart";
-import Footer from "./components/Footer";
 
 // Admin pages
 import AdminLogin from "./pages/admin/AdminLogin";
@@ -41,9 +50,67 @@ import KitchenLogin from "./pages/kitchen/KitchenLogin";
 import KitchenLayout from "./pages/kitchen/KitchenLayout";
 import KitchenOrders from "./pages/kitchen/KitchenOrders";
 
+
+// Customer Layout
+function CustomerLayout({
+  cartItems,
+  cartCount,
+  showCart,
+  setShowCart,
+  handleIncrease,
+  handleDecrease,
+  handleRemove,
+  handleClear,
+}) {
+  return (
+    <>
+      <Header
+        onCartClick={() => setShowCart(true)}
+        cartCount={cartCount}
+      />
+
+      <main>
+        <Outlet />
+      </main>
+
+      <Footer />
+
+      {showCart && (
+        <Cart
+          cartItems={cartItems}
+          onClose={() => setShowCart(false)}
+          onIncrease={handleIncrease}
+          onDecrease={handleDecrease}
+          onRemove={handleRemove}
+          onClear={handleClear}
+        />
+      )}
+    </>
+  );
+}
+
+
 function App() {
   const [cartItems, setCartItems] = useState([]);
   const [showCart, setShowCart] = useState(false);
+
+  // Track current route
+  const location = useLocation();
+
+  // Disable browser automatic scroll restoration
+  useEffect(() => {
+    window.history.scrollRestoration = "manual";
+  }, []);
+
+  // Scroll to top whenever the route changes
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, [location.pathname]);
+
 
   // Add food to cart
   const handleAddToCart = (item) => {
@@ -57,6 +124,7 @@ function App() {
     setCartItems((previousItems) => [...previousItems, newItem]);
   };
 
+
   // Increase quantity
   const handleIncrease = (cartId) => {
     setCartItems((previousItems) =>
@@ -67,6 +135,7 @@ function App() {
       )
     );
   };
+
 
   // Decrease quantity
   const handleDecrease = (cartId) => {
@@ -81,6 +150,7 @@ function App() {
     );
   };
 
+
   // Remove item
   const handleRemove = (cartId) => {
     setCartItems((previousItems) =>
@@ -88,57 +158,86 @@ function App() {
     );
   };
 
+
   // Clear cart
   const handleClear = () => {
     setCartItems([]);
   };
 
+
+  // Cart count
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
+
   return (
     <OrderProvider>
       <Routes>
-        {/* Customer Website */}
+
+        {/* Customer Website Layout */}
         <Route
-          path="/"
           element={
-            <>
-              <Header
-                onCartClick={() => setShowCart(true)}
-                cartCount={cartCount}
-              />
-
-              <Home />
-
-              <MenuPage onAddToCart={handleAddToCart} />
-
-              <About />
-              <Contact />
-              <Footer />
-
-              {showCart && (
-                <Cart
-                  cartItems={cartItems}
-                  onClose={() => setShowCart(false)}
-                  onIncrease={handleIncrease}
-                  onDecrease={handleDecrease}
-                  onRemove={handleRemove}
-                  onClear={handleClear}
-                />
-              )}
-            </>
+            <CustomerLayout
+              cartItems={cartItems}
+              cartCount={cartCount}
+              showCart={showCart}
+              setShowCart={setShowCart}
+              handleIncrease={handleIncrease}
+              handleDecrease={handleDecrease}
+              handleRemove={handleRemove}
+              handleClear={handleClear}
+            />
           }
-        />
+        >
+
+          {/* Home - Full Landing Page */}
+          <Route
+            path="/"
+            element={
+              <>
+                <Home />
+                <MenuPage onAddToCart={handleAddToCart} />
+                <About />
+                <Contact />
+              </>
+            }
+          />
+
+          {/* Individual Customer Pages */}
+          <Route
+            path="/menu"
+            element={<MenuPage onAddToCart={handleAddToCart} />}
+          />
+
+          <Route
+            path="/about"
+            element={<About />}
+          />
+
+          <Route
+            path="/contact"
+            element={<Contact />}
+          />
+
+        </Route>
+
 
         {/* Admin Login */}
-        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route
+          path="/admin/login"
+          element={<AdminLogin />}
+        />
+
 
         {/* Admin Panel */}
         <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route
+            index
+            element={<Navigate to="dashboard" replace />}
+          />
+
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="foods" element={<FoodManagement />} />
           <Route path="categories" element={<CategoryManagement />} />
@@ -150,13 +249,21 @@ function App() {
           <Route path="settings" element={<Settings />} />
         </Route>
 
-        {/* waiter login */}
-        <Route path="/waiter/login" element={<WaiterLogin />} />
-        
+
+        {/* Waiter Login */}
+        <Route
+          path="/waiter/login"
+          element={<WaiterLogin />}
+        />
+
 
         {/* Waiter Panel */}
         <Route path="/waiter" element={<WaiterLayout />}>
-          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route
+            index
+            element={<Navigate to="dashboard" replace />}
+          />
+
           <Route path="dashboard" element={<WaiterDashboard />} />
           <Route path="tables" element={<TableManagement />} />
           <Route path="take-order" element={<TakeOrder />} />
@@ -164,14 +271,24 @@ function App() {
           <Route path="billing" element={<Billing />} />
         </Route>
 
+
         {/* Kitchen Login */}
-        <Route path="/kitchen/login" element={<KitchenLogin />} />
+        <Route
+          path="/kitchen/login"
+          element={<KitchenLogin />}
+        />
+
 
         {/* Kitchen Panel */}
         <Route path="/kitchen" element={<KitchenLayout />}>
-          <Route index element={<Navigate to="orders" replace />} />
+          <Route
+            index
+            element={<Navigate to="orders" replace />}
+          />
+
           <Route path="orders" element={<KitchenOrders />} />
         </Route>
+
       </Routes>
     </OrderProvider>
   );

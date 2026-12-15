@@ -1,45 +1,186 @@
+
+import "./FilterSection.css";
+
 export default function FilterSection({
-  foodType,
+  foodType = "All",
+  foodTypes = [],
   onFoodTypeChange,
+
+  minPrice,
   maxPrice,
+  priceBounds,
+  onMinPriceChange,
   onMaxPriceChange,
+
+  availability = "All",
+  availabilityOptions = [],
+  onAvailabilityChange,
+
+  rating = "All",
+  ratingOptions = [],
+  onRatingChange,
+
+  sortBy = "default",
+  onSortChange,
+
   onClearFilters,
+  resultCount = 0,
+  activeFilters = 0,
 }) {
+  const minLimit = priceBounds.min;
+  const maxLimit = priceBounds.max;
+
+  const handleMinChange = (value) => {
+    onMinPriceChange(Math.min(Number(value), maxPrice));
+  };
+
+  const handleMaxChange = (value) => {
+    onMaxPriceChange(Math.max(Number(value), minPrice));
+  };
 
   return (
-    <div className="filter-section">
+    <section className="filter-section">
+      <div className="filter-heading">
+        <div>
+          <h3>Filter Menu</h3>
+          <span>{resultCount} items found</span>
+        </div>
 
-      <div>
-        <label>Food Type:</label>
-
-        <select
-          value={foodType}
-          onChange={(e) => onFoodTypeChange(e.target.value)}
+        <button
+          className="clear-filter-btn"
+          onClick={onClearFilters}
+          disabled={activeFilters === 0}
         >
-          <option value="All">All</option>
-          <option value="Veg">Veg</option>
-          <option value="Non-Veg">Non-Veg</option>
-        </select>
+          Clear All {activeFilters > 0 && `(${activeFilters})`}
+        </button>
       </div>
 
-      <div>
-        <label>Price Range:</label>
+      <div className="filter-controls">
 
-        <select
-          value={maxPrice}
-          onChange={(e) => onMaxPriceChange(e.target.value)}
-        >
-          <option value="All">All Prices</option>
-          <option value="100">Under ₹100</option>
-          <option value="200">Under ₹200</option>
-          <option value="300">Under ₹300</option>
-        </select>
+        {/* FOOD TYPE - GENERATED FROM MENU DATA */}
+        <div className="filter-group">
+          <label htmlFor="foodType">Food Type</label>
+
+          <select
+            id="foodType"
+            value={foodType}
+            onChange={(e) => onFoodTypeChange(e.target.value)}
+          >
+            <option value="All">All Food</option>
+
+            {foodTypes.map((type) => (
+              <option key={type} value={type}>
+                {type === "Veg" ? "Vegetarian" :
+                 type === "Non-Veg" ? "Non-Vegetarian" : type}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* AVAILABILITY - GENERATED FROM MENU DATA */}
+        <div className="filter-group">
+          <label htmlFor="availability">Availability</label>
+
+          <select
+            id="availability"
+            value={availability}
+            onChange={(e) => onAvailabilityChange(e.target.value)}
+          >
+            <option value="All">All Items</option>
+
+            {availabilityOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* RATING - GENERATED FROM AVAILABLE RATINGS */}
+        {ratingOptions.length > 0 && (
+          <div className="filter-group">
+            <label htmlFor="rating">Customer Rating</label>
+
+            <select
+              id="rating"
+              value={rating}
+              onChange={(e) => onRatingChange(e.target.value)}
+            >
+              <option value="All">All Ratings</option>
+
+              {ratingOptions.map((value) => (
+                <option key={value} value={String(value)}>
+                  {value}+ Stars
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {/* SORTING - FIXED ACTIONS */}
+        <div className="filter-group">
+          <label htmlFor="sortBy">Sort By</label>
+
+          <select
+            id="sortBy"
+            value={sortBy}
+            onChange={(e) => onSortChange(e.target.value)}
+          >
+            <option value="default">Default</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="popular">Most Popular</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="name-desc">Name: Z to A</option>
+          </select>
+        </div>
+
       </div>
 
-      <button onClick={onClearFilters}>
-        Clear Filters
-      </button>
+      {/* DYNAMIC PRICE RANGE */}
+      <div className="price-filter">
+        <div className="price-heading">
+          <label>Price Range</label>
+          <span>₹{minPrice} – ₹{maxPrice}</span>
+        </div>
 
-    </div>
+        <div className="price-sliders">
+          <div className="price-slider-item">
+            <label htmlFor="minPrice">Minimum Price</label>
+
+            <input
+              id="minPrice"
+              type="range"
+              min={minLimit}
+              max={maxLimit}
+              step="5"
+              value={minPrice}
+              onChange={(e) => handleMinChange(e.target.value)}
+              disabled={minLimit === maxLimit}
+            />
+          </div>
+
+          <div className="price-slider-item">
+            <label htmlFor="maxPrice">Maximum Price</label>
+
+            <input
+              id="maxPrice"
+              type="range"
+              min={minLimit}
+              max={maxLimit}
+              step="5"
+              value={maxPrice}
+              onChange={(e) => handleMaxChange(e.target.value)}
+              disabled={minLimit === maxLimit}
+            />
+          </div>
+        </div>
+
+        <div className="price-limits">
+          <span>₹{minLimit}</span>
+          <span>₹{maxLimit}</span>
+        </div>
+      </div>
+    </section>
   );
 }

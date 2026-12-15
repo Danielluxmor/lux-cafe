@@ -51,7 +51,7 @@ export default function Home() {
         <source src="/coffee.mp4" type="video/mp4" />
       </video>
 
-      <p className="hero-tag">Welcome to Lux Cafe</p>
+      <p className="hero-tag">Welcome to Lux Cafe !</p>
       <h1 className="hero-title">Every Cup Tells a Story.</h1>
       <p className="hero-sub">Fresh Coffee. Delicious Food. Cozy Moments.</p>
       <a href="#menu" className="hero-btn">Explore Our Menu →</a>

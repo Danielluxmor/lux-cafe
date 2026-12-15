@@ -1,5 +1,15 @@
+
 import { useState } from "react";
-import { Mail, MapPin, Clock, Send } from "lucide-react";
+import {
+  Mail,
+  MapPin,
+  Clock,
+  Send,
+  ArrowUpRight,
+  CheckCircle2,
+} from "lucide-react";
+
+import "./Contact.css";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -10,6 +20,8 @@ export default function Contact() {
     message: "",
   });
 
+  const [submitted, setSubmitted] = useState(false);
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -19,7 +31,8 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Thank you for contacting Lux Cafe!");
+
+    setSubmitted(true);
 
     setFormData({
       name: "",
@@ -28,102 +41,214 @@ export default function Contact() {
       time: "",
       message: "",
     });
+
+    setTimeout(() => setSubmitted(false), 4000);
   };
 
   return (
     <main id="contact" className="contact-page">
-      <section className="contact-heading">
-        <p>WE'D LOVE TO HEAR FROM YOU</p>
-        <h1>Get in Touch</h1>
-        <p>Have a question or feedback? Send us a message.</p>
-      </section>
 
+      {/* MAIN CONTACT SECTION */}
       <section className="contact-container">
+
+        {/* LEFT INFORMATION PANEL */}
         <div className="contact-info">
-          <h2>Contact Information</h2>
-          <p>Visit us or get in touch with Lux Cafe.</p>
 
-          <div className="contact-detail">
-            <MapPin />
-            <div>
-              <h3>Our Location</h3>
-              <p>Ekkatuthangal, Chennai</p>
-            </div>
+          <div className="info-top">
+            <span className="info-label">GET IN TOUCH</span>
+
+            <h2>
+              We'd love to
+              <br />
+              hear from <span>you.</span>
+            </h2>
+
+            <p>
+              Have a question, suggestion or just want to say hello?
+              Drop us a message. Our team is ready to help.
+            </p>
           </div>
 
-          <div className="contact-detail">
-            <Mail />
-            <div>
-              <h3>Email Address</h3>
-              <p>luxcafe@gmail.com</p>
+          {/* CONTACT DETAILS */}
+          <div className="contact-details">
+
+            <div className="contact-detail">
+              <div className="contact-detail-icon">
+                <MapPin size={22} />
+              </div>
+
+              <div className="contact-detail-content">
+                <h3>Visit Our Cafe</h3>
+                <p>Ekkatuthangal, Chennai</p>
+              </div>
+
+              <ArrowUpRight className="detail-arrow" size={19} />
             </div>
+
+            <div className="contact-detail">
+              <div className="contact-detail-icon">
+                <Mail size={22} />
+              </div>
+
+              <div className="contact-detail-content">
+                <h3>Email Us</h3>
+                <p>luxcafe@gmail.com</p>
+              </div>
+
+              <ArrowUpRight className="detail-arrow" size={19} />
+            </div>
+
+            <div className="contact-detail">
+              <div className="contact-detail-icon">
+                <Clock size={22} />
+              </div>
+
+              <div className="contact-detail-content">
+                <h3>Opening Hours</h3>
+                <p>11:00 AM – 9:00 PM</p>
+                <p className="closed-text">Tuesday: Closed</p>
+              </div>
+
+              <ArrowUpRight className="detail-arrow" size={19} />
+            </div>
+
           </div>
 
-          <div className="contact-detail">
-            <Clock />
-            <div>
-              <h3>Opening Hours</h3>
-              <p>11:00 AM – 9:00 PM</p>
-              <p>Tuesday: Closed</p>
-            </div>
+          {/* BOTTOM TEXT */}
+          <div className="info-bottom">
+            <span className="info-bottom-line"></span>
+            <p>GOOD COFFEE. GREAT CONNECTIONS.</p>
           </div>
+
+          <div className="info-decoration"></div>
+
         </div>
 
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <h2>Send Us a Message</h2>
+        {/* RIGHT CONTACT FORM */}
+        <div className="contact-form-wrapper">
 
-          <label>Name</label>
-          <input
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            placeholder="Your name"
-            required
-          />
+          <div className="form-heading">
+            <span className="form-label">YOUR MESSAGE MATTERS</span>
 
-          <label>Email</label>
-          <input
-            type="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            placeholder="Your email"
-            required
-          />
+            <h2>Send Us a Message</h2>
 
-          <label>Subject</label>
-          <input
-            name="subject"
-            value={formData.subject}
-            onChange={handleChange}
-            placeholder="How can we help?"
-            required
-          />
+            <p>
+              Fill out the form below and we'll get back to you.
+            </p>
+          </div>
 
-          <label>Preferred Visit Time</label>
-          <input
-            type="time"
-            name="time"
-            value={formData.time}
-            onChange={handleChange}
-          />
+          {/* SUCCESS MESSAGE */}
+          {submitted && (
+            <div className="contact-success">
+              <CheckCircle2 size={20} />
+              Thank you for contacting Lux Cafe!
+            </div>
+          )}
 
-          <label>Message</label>
-          <textarea
-            name="message"
-            value={formData.message}
-            onChange={handleChange}
-            placeholder="Write your message..."
-            rows="4"
-            required
-          />
+          {/* CONTACT FORM */}
+          <form className="contact-form" onSubmit={handleSubmit}>
 
-          <button type="submit">
-            <Send size={17} />
-            Send Message
-          </button>
-        </form>
+            {/* NAME AND EMAIL */}
+            <div className="form-row">
+
+              <div className="form-group">
+                <label htmlFor="contact-name">Your Name *</label>
+
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Enter your name"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="contact-email">
+                  Email Address *
+                </label>
+
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+
+            </div>
+
+            {/* SUBJECT */}
+            <div className="form-group">
+              <label htmlFor="contact-subject">Subject *</label>
+
+              <input
+                id="contact-subject"
+                type="text"
+                name="subject"
+                value={formData.subject}
+                onChange={handleChange}
+                placeholder="What would you like to discuss?"
+                required
+              />
+            </div>
+
+            {/* VISIT TIME */}
+            <div className="form-group">
+              <label htmlFor="contact-time">
+                Preferred Visit Time
+              </label>
+
+              <input
+                id="contact-time"
+                type="time"
+                name="time"
+                value={formData.time}
+                onChange={handleChange}
+              />
+            </div>
+
+            {/* MESSAGE */}
+            <div className="form-group">
+              <label htmlFor="contact-message">
+                Your Message *
+              </label>
+
+              <textarea
+                id="contact-message"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Tell us how we can help you..."
+                rows="5"
+                required
+              />
+            </div>
+
+            {/* SUBMIT BUTTON */}
+            <button
+              type="submit"
+              className="contact-submit-btn"
+            >
+              <span>Send Message</span>
+              <Send size={17} />
+            </button>
+
+            <p className="form-note">
+              We'd love to make your Lux Cafe experience special.
+            </p>
+
+          </form>
+
+        </div>
+
       </section>
+
     </main>
   );
 }

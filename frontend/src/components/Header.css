@@ -1,0 +1,276 @@
+
+/* =====================================
+   LUX CAFE - PREMIUM NAVBAR
+===================================== */
+
+.header {
+  position: sticky;
+  top: 10px;
+  z-index: 1000;
+
+  width: calc(100% - 50px);
+  max-width: 1500px;
+  margin: 15px auto;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  padding: 14px 32px;
+
+  background-color: #FFFFFF !important;
+  border: 1px solid #EAEAEA;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+}
+
+/* LOGO */
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  justify-self: start;
+  text-decoration: none;
+}
+
+.navbar-logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.logo-link h2 {
+  margin: 0;
+  color: #633F29;
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* NAVIGATION */
+
+.nav-menu {
+  display: contents;
+}
+
+.nav-menu nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+
+  grid-column: 2;
+  white-space: nowrap;
+}
+
+.nav-menu nav a {
+  position: relative;
+  padding: 10px 0;
+
+  color: #49382E;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: color 0.3s ease;
+}
+
+.nav-menu nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+
+  width: 0;
+  height: 2px;
+
+  background: #C49A52;
+  transition: width 0.3s ease;
+}
+
+.nav-menu nav a:hover,
+.nav-menu nav a.active {
+  color: #95652F;
+}
+
+.nav-menu nav a:hover::after,
+.nav-menu nav a.active::after {
+  width: 100%;
+}
+
+/* CART */
+
+.nav-menu .cart-button {
+  grid-column: 3;
+  justify-self: end;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 19px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: #795034;
+  color: #FFFFFF;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.cart-button:hover {
+  background: #543522;
+  transform: translateY(-2px);
+}
+
+.cart-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+
+  background: #D6B56D;
+  color: #3E2B23;
+  border-radius: 50%;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* HAMBURGER */
+
+.menu-toggle {
+  display: none;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .header {
+    padding: 13px 20px;
+  }
+
+  .nav-menu nav {
+    gap: 20px;
+  }
+
+  .nav-menu nav a {
+    font-size: 13px;
+  }
+
+  .logo-link h2 {
+    font-size: 23px;
+  }
+
+  .nav-menu .cart-button {
+    padding: 10px 14px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .header {
+    width: calc(100% - 24px);
+    margin: 10px auto;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 16px;
+    border-radius: 14px;
+  }
+
+  .navbar-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logo-link h2 {
+    font-size: 22px;
+  }
+
+  .menu-toggle {
+    display: block;
+
+    border: none;
+    background: transparent;
+    color: #633F29;
+
+    font-size: 26px;
+    cursor: pointer;
+  }
+
+  .nav-menu {
+    display: none;
+
+    flex-basis: 100%;
+    width: 100%;
+
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+
+    padding: 20px 0 8px;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-menu nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .nav-menu nav a {
+    font-size: 15px;
+  }
+
+  .nav-menu .cart-button {
+    width: 85%;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .header {
+    padding: 10px 12px;
+  }
+
+  .navbar-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logo-link h2 {
+    font-size: 20px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .header *,
+  .header *::before,
+  .header *::after {
+    transition: none !important;
+  }
+}

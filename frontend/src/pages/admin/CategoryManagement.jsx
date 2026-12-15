@@ -2,59 +2,117 @@
 import { useState } from "react";
 import "./CategoryManagement.css";
 
+const initialCategories = [
+  {
+    id: 1,
+    name: "All",
+    description: "Explore our complete cafe menu",
+    image:
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500",
+  },
+  {
+    id: 2,
+    name: "Coffee",
+    description: "Hot and cold coffee varieties",
+    image:
+      "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500",
+  },
+  {
+    id: 3,
+    name: "Tea",
+    description: "Refreshing tea varieties",
+    image:
+      "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500",
+  },
+  {
+    id: 4,
+    name: "Beverages",
+    description: "Milkshakes and refreshing drinks",
+    image:
+      "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500",
+  },
+  {
+    id: 5,
+    name: "Snacks",
+    description: "Delicious cafe snacks",
+    image:
+      "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500",
+  },
+  {
+    id: 6,
+    name: "Desserts",
+    description: "Cakes, brownies and sweet treats",
+    image:
+      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500",
+  },
+];
+
 export default function CategoryManagement() {
-  const [categories, setCategories] = useState([
-    { id: 1, name: "Coffee", description: "Hot coffee varieties" },
-    { id: 2, name: "Cold Drinks", description: "Refreshing cold beverages" },
-    { id: 3, name: "Desserts", description: "Sweet treats and cakes" },
-  ]);
+  const [categories, setCategories] = useState(initialCategories);
 
   const [categoryName, setCategoryName] = useState("");
   const [description, setDescription] = useState("");
   const [editingId, setEditingId] = useState(null);
 
+  // Reset Form
+  const resetForm = () => {
+    setCategoryName("");
+    setDescription("");
+    setEditingId(null);
+  };
+
+  // Add / Update Category
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (editingId) {
+    if (editingId !== null) {
       setCategories((previous) =>
         previous.map((category) =>
           category.id === editingId
-            ? { ...category, name: categoryName, description }
+            ? {
+                ...category,
+                name: categoryName.trim(),
+                description: description.trim(),
+              }
             : category
         )
       );
-
-      setEditingId(null);
     } else {
       const newCategory = {
         id: Date.now(),
-        name: categoryName,
-        description,
+        name: categoryName.trim(),
+        description: description.trim(),
+        image:
+          "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500",
       };
 
       setCategories((previous) => [...previous, newCategory]);
     }
 
-    setCategoryName("");
-    setDescription("");
+    resetForm();
   };
 
+  // Edit Category
   const handleEdit = (category) => {
     setCategoryName(category.name);
     setDescription(category.description);
     setEditingId(category.id);
   };
 
+  // Delete Category
   const handleDelete = (id) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this category?"
+    );
+
+    if (!confirmed) return;
+
     setCategories((previous) =>
       previous.filter((category) => category.id !== id)
     );
 
     if (editingId === id) {
-      setEditingId(null);
-      setCategoryName("");
-      setDescription("");
+      resetForm();
     }
   };
 
@@ -71,7 +129,7 @@ export default function CategoryManagement() {
 
       {/* Add / Edit Category Form */}
       <form className="category-form" onSubmit={handleSubmit}>
-        <h2>{editingId ? "Edit Category" : "Add New Category"}</h2>
+        <h2>{editingId !== null ? "Edit Category" : "Add New Category"}</h2>
 
         <input
           type="text"
@@ -90,18 +148,14 @@ export default function CategoryManagement() {
 
         <div className="category-form-actions">
           <button type="submit">
-            {editingId ? "Update Category" : "Add Category"}
+            {editingId !== null ? "Update Category" : "Add Category"}
           </button>
 
-          {editingId && (
+          {editingId !== null && (
             <button
               type="button"
               className="cancel-category-btn"
-              onClick={() => {
-                setEditingId(null);
-                setCategoryName("");
-                setDescription("");
-              }}
+              onClick={resetForm}
             >
               Cancel
             </button>
@@ -109,27 +163,27 @@ export default function CategoryManagement() {
         </div>
       </form>
 
-      {/* Category List */}
+      {/* Category Image Cards */}
       <div className="category-list">
         <h2>Categories ({categories.length})</h2>
 
-        <table className="category-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Category Name</th>
-              <th>Description</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
+        <div className="category-grid">
+          {categories.map((category) => (
+            <div className="category-card" key={category.id}>
+              <div className="category-card-image">
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  loading="lazy"
+                />
+              </div>
 
-          <tbody>
-            {categories.map((category) => (
-              <tr key={category.id}>
-                <td>{category.id}</td>
-                <td>{category.name}</td>
-                <td>{category.description}</td>
-                <td>
+              <div className="category-card-content">
+                <h3>{category.name}</h3>
+
+                <p>{category.description}</p>
+
+                <div className="category-card-actions">
                   <button
                     type="button"
                     className="edit-category-btn"
@@ -145,17 +199,16 @@ export default function CategoryManagement() {
                   >
                     Delete
                   </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
 
         {categories.length === 0 && (
           <p>No categories available.</p>
         )}
       </div>
-
     </div>
   );
 }

@@ -2712,30 +2712,6 @@ html {
     transform: none;
   }
 }
-
-/* Entire Food Card Hover Effect
-.food-card {
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-  transform: scale(1);
-  cursor: pointer;
-}
-
-.food-card:hover {
-  transform: scale(1.04) translateY(-6px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
-}
-
-/* Disable separate image zoom */
-/* .food-card img {
-  transition: none;
-  transform: none;
-}
-
-.food-card:hover img {
-  transform: none;
-} */
 /* Professional Menu Page Background */
 .menu-page {
   background: linear-gradient(
@@ -2847,5 +2823,515 @@ body,
 
   .food-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==============================
+   FOOD RATING
+============================== */
+
+.food-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.rating-stars {
+  color: #f5a623;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.rating-value {
+  color: #49301f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rating-reviews {
+  color: #8a7b70;
+  font-size: 12px;
+}
+
+/* FOOD RATING */
+
+.food-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 12px;
+  min-height: 20px;
+}
+
+.rating-stars {
+  color: #e6a23c;
+  font-size: 15px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.rating-value {
+  color: #49301f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rating-reviews {
+  color: #8a7b70;
+  font-size: 11px;
+}
+
+.no-rating {
+  color: #9a806b;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* =================================
+   FOOD NAME + VEG / NON-VEG
+================================= */
+
+.food-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.food-name-row h3 {
+  flex: 1;
+  margin: 0;
+  color: #422719;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.food-type-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.food-type-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.veg-indicator {
+  color: #16803d;
+  background: #eaf7ee;
+}
+
+.veg-indicator .food-type-dot {
+  background: #16803d;
+}
+
+.nonveg-indicator {
+  color: #c62828;
+  background: #fdecec;
+}
+
+.nonveg-indicator .food-type-dot {
+  background: #c62828;
+}
+
+/* =================================
+   FOOD RATINGS
+================================= */
+
+.food-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 12px;
+  min-height: 20px;
+}
+
+.rating-stars {
+  color: #e6a23c;
+  font-size: 15px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.rating-value {
+  color: #49301f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rating-reviews {
+  color: #8a7b70;
+  font-size: 11px;
+}
+
+.no-rating {
+  color: #9a806b;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+  .food-name-row h3 {
+    font-size: 17px;
+  }
+
+  .food-type-indicator {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+
+  .rating-stars {
+    font-size: 13px;
+  }
+}
+
+/* =====================================
+   CUSTOMIZATION MODAL OVERLAY
+===================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(25, 17, 12, 0.65);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+
+/* =====================================
+   MODAL CONTAINER
+===================================== */
+
+.customization-modal {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fffaf4;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+  animation: customizationEnter 0.3s ease;
+}
+
+@keyframes customizationEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =====================================
+   CLOSE BUTTON
+===================================== */
+
+.close-button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f1e7dc;
+  color: #422719;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.close-button:hover {
+  background: #422719;
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.customization-header {
+  padding-right: 30px;
+  margin-bottom: 22px;
+}
+
+.customization-eyebrow {
+  color: #b17a42;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.customization-header h2 {
+  color: #422719;
+  font-size: 27px;
+  margin: 8px 0;
+  font-family: Georgia, serif;
+}
+
+.customization-header p {
+  color: #8a7b70;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* =====================================
+   PRODUCT DETAILS
+===================================== */
+
+.customization-product {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  background: #f5eee5;
+  border-radius: 15px;
+  margin-bottom: 24px;
+}
+
+.customization-product img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.customization-product h3 {
+  color: #422719;
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.customization-product p {
+  color: #817064;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.customization-base-price {
+  color: #a36d35;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =====================================
+   CUSTOMIZATION SECTIONS
+===================================== */
+
+.customization-options {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.customization-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-heading h4 {
+  color: #422719;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.section-heading span {
+  color: #a17d5c;
+  font-size: 11px;
+}
+
+/* =====================================
+   SIZE OPTIONS
+===================================== */
+
+.size-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.size-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border: 1px solid #e5d7c8;
+  border-radius: 12px;
+  background: #fff;
+  color: #422719;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.size-option strong {
+  font-size: 13px;
+}
+
+.size-option span {
+  color: #9a806b;
+  font-size: 11px;
+}
+
+.size-option:hover {
+  border-color: #a36d35;
+}
+
+.size-option.selected {
+  border: 1.5px solid #a36d35;
+  background: #f5eadb;
+  box-shadow: 0 3px 12px rgba(163, 109, 53, 0.12);
+}
+
+/* =====================================
+   SELECT INPUTS
+===================================== */
+
+.customization-select-wrap select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #e5d7c8;
+  border-radius: 10px;
+  background: #fff;
+  color: #49301f;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.customization-select-wrap select:focus {
+  border-color: #a36d35;
+  box-shadow: 0 0 0 3px rgba(163, 109, 53, 0.1);
+}
+
+/* =====================================
+   ERROR MESSAGE
+===================================== */
+
+.customization-error {
+  color: #c62828;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.customization-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e9ded2;
+}
+
+.customization-total {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.customization-total span {
+  color: #8a7b70;
+  font-size: 12px;
+}
+
+.customization-total strong {
+  color: #422719;
+  font-size: 23px;
+}
+
+.customization-add-button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #422719;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.customization-add-button span {
+  margin-left: 8px;
+}
+
+.customization-add-button:hover {
+  background: #a36d35;
+  transform: translateY(-2px);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+  .modal-overlay {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .customization-modal {
+    padding: 23px 18px;
+    max-height: 94vh;
+    border-radius: 18px;
+  }
+
+  .customization-header h2 {
+    font-size: 23px;
+  }
+
+  .customization-product img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .customization-footer {
+    align-items: center;
+  }
+
+  .customization-add-button {
+    padding: 13px 15px;
+    font-size: 12px;
   }
 }

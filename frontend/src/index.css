@@ -46,7 +46,7 @@ html, body {
 html, body {
   margin: 0;
   padding: 0;
-  overscroll-behavior: none;   /* mela/keela izhukkum bodhu varra bounce white space */
+  overscroll-behavior: none; 
 }
 
 #root {

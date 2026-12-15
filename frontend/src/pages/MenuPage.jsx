@@ -1,5 +1,6 @@
 
-import { useState } from "react";
+import "./MenuPage.css";
+import { useState, useMemo } from "react";
 
 import SearchBar from "../components/SearchBar";
 import CategoryTabs from "../components/CategoryTabs";
@@ -12,54 +13,201 @@ import { menuItems } from "../data/menuData";
 import useDebounce from "../hooks/useDebounce";
 
 export default function MenuPage({ onAddToCart }) {
+
+  // SEARCH AND CATEGORY
   const [searchTerm, setSearchTerm] = useState("");
   const [category, setCategory] = useState("All");
+
+  // FILTER STATES
   const [foodType, setFoodType] = useState("All");
-  const [maxPrice, setMaxPrice] = useState("All");
+  const [availability, setAvailability] = useState("All");
+  const [rating, setRating] = useState("All");
   const [sortBy, setSortBy] = useState("default");
+
+  // DYNAMIC PRICE BOUNDS
+  const priceBounds = useMemo(() => {
+    const prices = menuItems
+      .map((item) => Number(item.price))
+      .filter((price) => Number.isFinite(price));
+
+    return {
+      min: prices.length ? Math.min(...prices) : 0,
+      max: prices.length ? Math.max(...prices) : 0,
+    };
+  }, []);
+
+  const [minPrice, setMinPrice] = useState(
+    () => priceBounds.min
+  );
+
+  const [maxPrice, setMaxPrice] = useState(
+    () => priceBounds.max
+  );
+
   const [selectedItem, setSelectedItem] = useState(null);
 
   const searchValue = useDebounce(searchTerm, 500);
 
-  let filteredItems = menuItems.filter((item) => {
-    const searchMatch = item.name
-      .toLowerCase()
-      .includes(searchValue.toLowerCase());
+  // DYNAMIC FOOD TYPE OPTIONS
+  const foodTypes = useMemo(() => {
+    return [
+      ...new Set(
+        menuItems
+          .map((item) => item.type)
+          .filter(Boolean)
+      ),
+    ].sort();
+  }, []);
 
-    const categoryMatch =
-      category === "All" || item.category === category;
+  // DYNAMIC AVAILABILITY OPTIONS
+  const availabilityOptions = useMemo(() => {
+    const options = [];
 
-    const typeMatch =
-      foodType === "All" || item.type === foodType;
-
-    const priceMatch =
-      maxPrice === "All" || item.price <= Number(maxPrice);
-
-    return searchMatch && categoryMatch && typeMatch && priceMatch;
-  });
-
-  if (sortBy === "price-low") {
-    filteredItems.sort((a, b) => a.price - b.price);
-  }
-
-  if (sortBy === "price-high") {
-    filteredItems.sort((a, b) => b.price - a.price);
-  }
-
-  if (sortBy === "popular") {
-    filteredItems.sort(
-      (a, b) => (b.popularity || 0) - (a.popularity || 0)
+    const hasAvailableItems = menuItems.some(
+      (item) => item.available === true
     );
-  }
 
+    const hasSoldOutItems = menuItems.some(
+      (item) => item.available === false
+    );
+
+    if (hasAvailableItems) {
+      options.push({
+        value: "Available",
+        label: "Available",
+      });
+    }
+
+    if (hasSoldOutItems) {
+      options.push({
+        value: "Sold Out",
+        label: "Sold Out",
+      });
+    }
+
+    return options;
+  }, []);
+
+  // DYNAMIC RATING OPTIONS
+  const ratingOptions = useMemo(() => {
+    const ratings = menuItems
+      .map((item) => Number(item.rating))
+      .filter((value) => Number.isFinite(value));
+
+    // Only show rating thresholds supported by the data.
+    return [4, 4.5].filter((threshold) =>
+      ratings.some((value) => value >= threshold)
+    );
+  }, []);
+
+  // FILTER AND SORT
+  const filteredItems = useMemo(() => {
+
+    let result = menuItems.filter((item) => {
+
+      const searchMatch =
+        item.name.toLowerCase().includes(searchValue.toLowerCase()) ||
+        item.description.toLowerCase().includes(searchValue.toLowerCase());
+
+      const categoryMatch =
+        category === "All" || item.category === category;
+
+      const typeMatch =
+        foodType === "All" || item.type === foodType;
+
+      const priceMatch =
+        Number(item.price) >= minPrice &&
+        Number(item.price) <= maxPrice;
+
+      const availabilityMatch =
+        availability === "All" ||
+        (availability === "Available" && item.available === true) ||
+        (availability === "Sold Out" && item.available === false);
+
+      const ratingMatch =
+        rating === "All" ||
+        (
+          item.rating !== null &&
+          Number.isFinite(Number(item.rating)) &&
+          Number(item.rating) >= Number(rating)
+        );
+
+      return (
+        searchMatch &&
+        categoryMatch &&
+        typeMatch &&
+        priceMatch &&
+        availabilityMatch &&
+        ratingMatch
+      );
+    });
+
+    // SORTING
+    switch (sortBy) {
+
+      case "price-low":
+        result.sort((a, b) => a.price - b.price);
+        break;
+
+      case "price-high":
+        result.sort((a, b) => b.price - a.price);
+        break;
+
+      case "popular":
+        result.sort(
+          (a, b) => (b.popularity || 0) - (a.popularity || 0)
+        );
+        break;
+
+      case "name-asc":
+        result.sort((a, b) => a.name.localeCompare(b.name));
+        break;
+
+      case "name-desc":
+        result.sort((a, b) => b.name.localeCompare(a.name));
+        break;
+
+      default:
+        break;
+    }
+
+    return result;
+
+  }, [
+    searchValue,
+    category,
+    foodType,
+    minPrice,
+    maxPrice,
+    availability,
+    rating,
+    sortBy,
+  ]);
+
+  // ACTIVE FILTER COUNT
+  const activeFilters = [
+    foodType !== "All",
+    minPrice !== priceBounds.min || maxPrice !== priceBounds.max,
+    availability !== "All",
+    rating !== "All",
+    sortBy !== "default",
+    category !== "All",
+    searchTerm.trim() !== "",
+  ].filter(Boolean).length;
+
+  // CLEAR ALL FILTERS
   const clearFilters = () => {
     setSearchTerm("");
     setCategory("All");
     setFoodType("All");
-    setMaxPrice("All");
+    setMinPrice(priceBounds.min);
+    setMaxPrice(priceBounds.max);
+    setAvailability("All");
+    setRating("All");
     setSortBy("default");
   };
 
+  // ADD TO CART
   const handleAddToCart = (item) => {
     onAddToCart(item);
     setSelectedItem(null);
@@ -67,6 +215,7 @@ export default function MenuPage({ onAddToCart }) {
 
   return (
     <section id="menu" className="menu-page">
+
       <h1>Our Food Menu</h1>
       <p>Discover delicious food at Lux Cafe</p>
 
@@ -82,29 +231,35 @@ export default function MenuPage({ onAddToCart }) {
 
       <FilterSection
         foodType={foodType}
+        foodTypes={foodTypes}
         onFoodTypeChange={setFoodType}
+
+        minPrice={minPrice}
         maxPrice={maxPrice}
+        priceBounds={priceBounds}
+        onMinPriceChange={setMinPrice}
         onMaxPriceChange={setMaxPrice}
+
+        availability={availability}
+        availabilityOptions={availabilityOptions}
+        onAvailabilityChange={setAvailability}
+
+        rating={rating}
+        ratingOptions={ratingOptions}
+        onRatingChange={setRating}
+
+        sortBy={sortBy}
+        onSortChange={setSortBy}
+
         onClearFilters={clearFilters}
+        resultCount={filteredItems.length}
+        activeFilters={activeFilters}
       />
 
-      <div className="sort-section">
-        <label>Sort By:</label>
-
-        <select
-          value={sortBy}
-          onChange={(e) => setSortBy(e.target.value)}
-        >
-          <option value="default">Default</option>
-          <option value="price-low">Price: Low to High</option>
-          <option value="price-high">Price: High to Low</option>
-          <option value="popular">Popularity</option>
-        </select>
-      </div>
-
+      {/* FOOD RESULTS */}
       {filteredItems.length > 0 ? (
         <FoodGrid
-          key={`${searchValue}-${category}-${foodType}-${maxPrice}-${sortBy}`}
+          key={`${searchValue}-${category}-${foodType}-${minPrice}-${maxPrice}-${availability}-${rating}-${sortBy}`}
           items={filteredItems}
           onCustomize={setSelectedItem}
         />
@@ -112,11 +267,13 @@ export default function MenuPage({ onAddToCart }) {
         <EmptyState />
       )}
 
+      {/* CUSTOMIZATION MODAL */}
       <CustomizationModal
         item={selectedItem}
         onClose={() => setSelectedItem(null)}
         onAddToCart={handleAddToCart}
       />
+
     </section>
   );
 }

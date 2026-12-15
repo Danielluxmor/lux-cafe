@@ -1,0 +1,612 @@
+/* ==============================
+   FOOD CARDS
+============================== */
+
+.food-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.food-card:hover {
+  transform: translateY(-5px);
+}
+
+.food-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.food-card-content {
+  padding: 16px;
+}
+
+.food-card-content h3 {
+  margin: 12px 0 8px;
+}
+
+.food-card-content p {
+  color: #666;
+  font-size: 14px;
+  min-height: 40px;
+}
+
+.food-card-content h4 {
+  color: #8b4513;
+  font-size: 20px;
+}
+
+.veg,
+.non-veg {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.veg {
+  color: green;
+}
+
+.non-veg {
+  color: red;
+}
+
+.food-card-content button {
+  width: 100%;
+  padding: 11px;
+  background: #8b4513;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.food-card-content button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+/* IMPROVED RESPONSIVE (CARD PART) */
+
+@media (max-width: 768px) {
+  .food-card img {
+    height: 170px;
+  }
+}
+
+@media (max-width: 480px) {
+  .food-card img {
+    height: 210px;
+  }
+
+  .food-card-content {
+    padding: 14px;
+  }
+}
+
+/* ==============================
+   PREMIUM FOOD CARD ANIMATION
+============================== */
+
+.food-card {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(70, 40, 20, 0.16);
+}
+
+.food-card img {
+  transition: transform 0.5s ease;
+}
+
+.food-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Button Animation */
+
+.food-card-content button {
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.food-card-content button:hover:not(:disabled) {
+  background: #63300e;
+  transform: translateY(-2px);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .food-card,
+  .food-card img,
+  .food-card-content button {
+    transition: none;
+  }
+
+  .food-card:hover,
+  .food-card:hover img,
+  .food-card-content button:hover {
+    transform: none;
+  }
+}
+
+/* =================================
+   LUX CAFE - MENU CARD ANIMATIONS
+================================= */
+
+/* Food card entrance */
+.food-card {
+  animation: foodCardReveal 0.6s ease both;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Stagger cards */
+.food-card:nth-child(1) { animation-delay: 0.05s; }
+.food-card:nth-child(2) { animation-delay: 0.10s; }
+.food-card:nth-child(3) { animation-delay: 0.15s; }
+.food-card:nth-child(4) { animation-delay: 0.20s; }
+.food-card:nth-child(5) { animation-delay: 0.25s; }
+.food-card:nth-child(6) { animation-delay: 0.30s; }
+.food-card:nth-child(7) { animation-delay: 0.35s; }
+.food-card:nth-child(8) { animation-delay: 0.40s; }
+.food-card:nth-child(9) { animation-delay: 0.45s; }
+
+/* Card hover */
+.food-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(70, 40, 20, 0.16);
+}
+
+/* Image zoom */
+.food-card img {
+  transition: transform 0.5s ease;
+}
+
+.food-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Card button */
+.food-card-content button {
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.food-card-content button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(70, 40, 20, 0.18);
+}
+
+/* Entrance animation */
+@keyframes foodCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .food-card,
+  .food-card img,
+  .food-card-content button {
+    animation: none;
+    transition: none;
+  }
+
+  .food-card:hover,
+  .food-card:hover img,
+  .food-card-content button:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   LUX CAFE - FINAL PREMIUM MENU OVERRIDES
+========================================== */
+
+/* Premium card */
+.food-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fffaf4;
+  border: 1px solid #eee0d2;
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(70, 40, 20, 0.07);
+  animation: menuCardEnter 0.65s ease both;
+  animation-delay: calc(var(--card-index, 0) * 70ms);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 18px 35px rgba(70, 40, 20, 0.17);
+}
+
+/* Image area */
+.food-card-image {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #f0e5d9;
+}
+
+.food-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.food-card:hover .food-card-image img {
+  transform: scale(1.09);
+}
+
+/* Food type badge */
+.food-card-image .food-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 7px 12px;
+  background: #fff;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.food-card-image .food-badge.veg {
+  color: #218838;
+}
+
+.food-card-image .food-badge.non-veg {
+  color: #d93025;
+}
+
+/* Out of stock */
+.food-card-image .stock-badge {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 9px;
+  background: rgba(40, 25, 15, 0.85);
+  color: white;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Food details */
+.food-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.food-card-content h3 {
+  color: #422719;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.food-card-content p {
+  color: #78695e;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 48px;
+  margin: 0;
+}
+
+/* Price and button */
+.food-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.food-card-bottom h4 {
+  color: #8b4513;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.food-card-bottom button {
+  width: auto;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 25px;
+  background: #8b4513;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.food-card-bottom button:hover:not(:disabled) {
+  background: #63300e;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(70, 40, 20, 0.18);
+}
+
+.food-card-bottom button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+/* Entrance animation */
+@keyframes menuCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .food-card-image {
+    height: 230px;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .food-card,
+  .food-card-image img,
+  .food-card-bottom button {
+    animation: none;
+    transition: none;
+  }
+
+  .food-card:hover,
+  .food-card:hover .food-card-image img,
+  .food-card-bottom button:hover {
+    transform: none;
+  }
+}
+
+/* ==============================
+   FOOD RATING
+============================== */
+
+.food-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.rating-stars {
+  color: #f5a623;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.rating-value {
+  color: #49301f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rating-reviews {
+  color: #8a7b70;
+  font-size: 12px;
+}
+
+/* FOOD RATING */
+
+.food-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 12px;
+  min-height: 20px;
+}
+
+.rating-stars {
+  color: #e6a23c;
+  font-size: 15px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.rating-value {
+  color: #49301f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rating-reviews {
+  color: #8a7b70;
+  font-size: 11px;
+}
+
+.no-rating {
+  color: #9a806b;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* =================================
+   FOOD NAME + VEG / NON-VEG
+================================= */
+
+.food-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.food-name-row h3 {
+  flex: 1;
+  margin: 0;
+  color: #422719;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.food-type-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.food-type-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.veg-indicator {
+  color: #16803d;
+  background: #eaf7ee;
+}
+
+.veg-indicator .food-type-dot {
+  background: #16803d;
+}
+
+.nonveg-indicator {
+  color: #c62828;
+  background: #fdecec;
+}
+
+.nonveg-indicator .food-type-dot {
+  background: #c62828;
+}
+
+/* =================================
+   FOOD RATINGS
+================================= */
+
+.food-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 12px;
+  min-height: 20px;
+}
+
+.rating-stars {
+  color: #e6a23c;
+  font-size: 15px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.rating-value {
+  color: #49301f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rating-reviews {
+  color: #8a7b70;
+  font-size: 11px;
+}
+
+.no-rating {
+  color: #9a806b;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+  .food-name-row h3 {
+    font-size: 17px;
+  }
+
+  .food-type-indicator {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+
+  .rating-stars {
+    font-size: 13px;
+  }
+}
+/* LUXURY CAFE COLOUR UPDATE */
+
+.food-card {
+  background: #FFFFFF;
+  border: 1px solid #E8DED2;
+  box-shadow: 0 5px 18px rgba(70, 40, 20, 0.08);
+}
+
+.food-card:hover {
+  box-shadow: 0 16px 32px rgba(70, 40, 20, 0.15);
+}
+
+.food-card-image {
+  background: #EDE3D7;
+}
+
+.food-card-content h3,
+.food-name-row h3 {
+  color: #3E2B23;
+}
+
+.food-card-content p {
+  color: #75675D;
+}
+
+.food-card-bottom h4 {
+  color: #8B5E3C;
+}
+
+.food-card-bottom button {
+  background: #8B5E3C;
+}
+
+.food-card-bottom button:hover:not(:disabled) {
+  background: #633F29;
+}
+
+.rating-stars {
+  color: #D6A84B;
+}
