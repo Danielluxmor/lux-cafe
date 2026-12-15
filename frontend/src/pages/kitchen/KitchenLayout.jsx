@@ -1,5 +1,14 @@
 
 import { NavLink, Outlet } from "react-router-dom";
+
+import {
+  Coffee,
+  LayoutDashboard,
+  Globe,
+  ChefHat,
+  ClipboardList,
+} from "lucide-react";
+
 import "./KitchenLayout.css";
 
 function KitchenLayout() {
@@ -9,22 +18,41 @@ function KitchenLayout() {
       {/* Sidebar */}
       <aside className="kitchen-sidebar">
 
-        <div className="kitchen-logo">
-          <h2>LUX CAFE</h2>
-          <p>Kitchen Panel</p>
+        {/* Brand */}
+        <div className="kitchen-brand">
+          <div className="kitchen-brand-icon">
+            <Coffee size={27} />
+          </div>
+
+          <h2>Lux Cafe</h2>
+          <p>KITCHEN PANEL</p>
         </div>
 
+        {/* Navigation */}
         <nav className="kitchen-nav">
 
+          <p className="kitchen-nav-heading">MAIN MENU</p>
+
           <NavLink to="/kitchen/orders">
-            <span>🍳</span>
-            Kitchen Orders
+            <ClipboardList size={19} />
+            <span>Kitchen Orders</span>
           </NavLink>
 
         </nav>
 
+        {/* Sidebar Footer */}
         <div className="kitchen-sidebar-footer">
-          <p>Kitchen Management System</p>
+
+          <NavLink to="/">
+            <Globe size={19} />
+            <span>View Website</span>
+          </NavLink>
+
+          <div className="kitchen-footer-info">
+            <p>Lux Cafe Management</p>
+            <span>Kitchen Portal</span>
+          </div>
+
         </div>
 
       </aside>
@@ -32,21 +60,25 @@ function KitchenLayout() {
       {/* Main Content */}
       <main className="kitchen-main">
 
-        {/* Topbar */}
-        <header className="kitchen-topbar">
+        {/* Header */}
+        <header className="kitchen-header">
 
           <div>
-            <h3>Kitchen Management</h3>
+            <h2>Kitchen Management</h2>
             <p>Manage food preparation and orders</p>
           </div>
 
-          <div className="kitchen-user">
-            <span className="kitchen-user-icon">👨‍🍳</span>
+          <div className="kitchen-profile">
 
-            <div>
+            <div className="kitchen-profile-info">
               <strong>Kitchen Staff</strong>
               <p>Kitchen Department</p>
             </div>
+
+            <div className="kitchen-avatar">
+              <ChefHat size={20} />
+            </div>
+
           </div>
 
         </header>

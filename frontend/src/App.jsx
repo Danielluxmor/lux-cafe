@@ -12,6 +12,7 @@ import MenuPage from "./pages/MenuPage";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Cart from "./components/Cart";
+import Footer from "./components/Footer";
 
 // Admin pages
 import AdminLogin from "./pages/admin/AdminLogin";
@@ -27,6 +28,7 @@ import ReportsAnalytics from "./pages/admin/ReportsAnalytics";
 import Settings from "./pages/admin/Settings";
 
 // Waiter pages
+import WaiterLogin from "./pages/waiter/WaiterLogin";
 import WaiterLayout from "./pages/waiter/WaiterLayout";
 import WaiterDashboard from "./pages/waiter/WaiterDashboard";
 import TableManagement from "./pages/waiter/TableManagement";
@@ -35,6 +37,7 @@ import MyOrders from "./pages/waiter/MyOrders";
 import Billing from "./pages/waiter/Billing";
 
 // Kitchen pages
+import KitchenLogin from "./pages/kitchen/KitchenLogin";
 import KitchenLayout from "./pages/kitchen/KitchenLayout";
 import KitchenOrders from "./pages/kitchen/KitchenOrders";
 
@@ -114,6 +117,7 @@ function App() {
 
               <About />
               <Contact />
+              <Footer />
 
               {showCart && (
                 <Cart
@@ -146,6 +150,10 @@ function App() {
           <Route path="settings" element={<Settings />} />
         </Route>
 
+        {/* waiter login */}
+        <Route path="/waiter/login" element={<WaiterLogin />} />
+        
+
         {/* Waiter Panel */}
         <Route path="/waiter" element={<WaiterLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
@@ -155,6 +163,9 @@ function App() {
           <Route path="orders" element={<MyOrders />} />
           <Route path="billing" element={<Billing />} />
         </Route>
+
+        {/* Kitchen Login */}
+        <Route path="/kitchen/login" element={<KitchenLogin />} />
 
         {/* Kitchen Panel */}
         <Route path="/kitchen" element={<KitchenLayout />}>

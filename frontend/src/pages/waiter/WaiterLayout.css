@@ -1,168 +1,434 @@
 
-* {
-  box-sizing: border-box;
-}
+/* ================================
+   MAIN LAYOUT
+================================ */
 
 .waiter-layout {
   display: flex;
   min-height: 100vh;
-  background: #f8f7f4;
-  font-family: Arial, sans-serif;
+  background: #fffaf4;
+  font-family: "Segoe UI", sans-serif;
+  overflow-x: hidden;
 }
 
-/* Sidebar */
+.waiter-layout * {
+  box-sizing: border-box;
+}
+
+/* ================================
+   SIDEBAR
+================================ */
+
 .waiter-sidebar {
-  width: 250px;
-  background: #241b16;
-  color: white;
-  padding: 25px 18px;
+  width: 270px;
+  min-width: 270px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #211711, #493023);
+  color: #fffaf4;
+  padding: 28px 16px 20px;
   display: flex;
   flex-direction: column;
+  box-shadow: 5px 0 20px rgba(0, 0, 0, 0.12);
+
+  animation: sidebarEnter 0.65s ease both;
 }
+
+/* ================================
+   BRAND
+================================ */
 
 .waiter-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 45px;
+  text-align: center;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 250, 244, 0.13);
+  margin-bottom: 20px;
+
+  animation: brandEnter 0.7s ease 0.15s both;
 }
 
-.waiter-brand img {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
+.waiter-brand-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d4a574;
+  background: rgba(212, 165, 116, 0.15);
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  border-radius: 15px;
+
+  transition: all 0.35s ease;
+}
+
+.waiter-brand-icon:hover {
+  transform: rotate(-8deg) scale(1.1);
+  box-shadow: 0 0 20px rgba(212, 165, 116, 0.3);
 }
 
 .waiter-brand h2 {
-  font-size: 22px;
-  color: #e9bd83;
+  font-size: 24px;
+  margin: 0;
+  color: #fffaf4;
+  letter-spacing: 0.5px;
 }
 
-.sidebar-label {
-  font-size: 11px;
-  color: #a99a8e;
-  letter-spacing: 1.5px;
-  margin-bottom: 15px;
+.waiter-brand p {
+  color: #c5a58b;
+  font-size: 10px;
+  margin: 7px 0 0;
+  letter-spacing: 2px;
+  font-weight: 600;
 }
+
+/* ================================
+   NAVIGATION
+================================ */
 
 .waiter-nav {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
+
+.waiter-nav-heading {
+  color: #ad8c72;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 20px 12px 9px;
+}
+
+/* Navigation Links */
+
+.waiter-nav a,
+.waiter-sidebar-footer a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #e1d4c8;
+  text-decoration: none;
+  padding: 12px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+/* Staggered Animation */
 
 .waiter-nav a {
-  text-decoration: none;
-  color: #ddd2c9;
-  padding: 13px 15px;
-  border-radius: 8px;
-  transition: 0.3s;
+  animation: navEnter 0.5s ease both;
 }
+
+.waiter-nav a:nth-of-type(1) { animation-delay: 0.12s; }
+.waiter-nav a:nth-of-type(2) { animation-delay: 0.18s; }
+.waiter-nav a:nth-of-type(3) { animation-delay: 0.24s; }
+.waiter-nav a:nth-of-type(4) { animation-delay: 0.30s; }
+.waiter-nav a:nth-of-type(5) { animation-delay: 0.36s; }
+
+/* Icons */
+
+.waiter-nav a svg,
+.waiter-sidebar-footer a svg {
+  flex-shrink: 0;
+  color: #c5a58b;
+  transition: all 0.3s ease;
+}
+
+/* Hover */
 
 .waiter-nav a:hover,
+.waiter-sidebar-footer a:hover {
+  background: rgba(212, 165, 116, 0.13);
+  color: #ffffff;
+  transform: translateX(5px);
+}
+
+.waiter-nav a:hover svg,
+.waiter-sidebar-footer a:hover svg {
+  color: #d4a574;
+  transform: scale(1.13);
+}
+
+/* Active Link */
+
 .waiter-nav a.active {
-  background: #9a6740;
-  color: white;
+  background: linear-gradient(135deg, #a4774f, #765033);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
 }
 
-.waiter-sidebar-bottom {
+.waiter-nav a.active svg {
+  color: #ffffff;
+}
+
+/* Active Indicator */
+
+.waiter-nav a.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: #fffaf4;
+  border-radius: 0 5px 5px 0;
+  animation: indicatorEnter 0.35s ease;
+}
+
+/* ================================
+   SIDEBAR FOOTER
+================================ */
+
+.waiter-sidebar-footer {
   margin-top: auto;
-  padding-top: 25px;
-  border-top: 1px solid #514238;
-  font-size: 13px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 250, 244, 0.15);
+
+  animation: brandEnter 0.7s ease 0.4s both;
 }
 
-.waiter-sidebar-bottom span {
-  color: #c7a27e;
+.waiter-footer-info {
+  padding: 15px 12px 0;
 }
 
-/* Main */
+.waiter-footer-info p {
+  color: #fffaf4;
+  font-size: 12px;
+  margin: 0 0 5px;
+}
+
+.waiter-footer-info span {
+  color: #c5a58b;
+  font-size: 11px;
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
+
 .waiter-main {
   flex: 1;
   min-width: 0;
+  min-height: 100vh;
+  background: #fffaf4;
 }
+
+/* ================================
+   HEADER
+================================ */
 
 .waiter-header {
   min-height: 90px;
-  background: white;
+  background: #ffffff;
   padding: 18px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #eee5dc;
+  border-bottom: 1px solid #e4d8ca;
+
+  animation: contentEnter 0.65s ease both;
 }
 
 .waiter-header h2 {
   margin: 0 0 5px;
-  color: #30231b;
+  color: #382419;
+  font-size: 21px;
 }
 
 .waiter-header p {
   margin: 0;
-  color: #888;
+  color: #8a7769;
   font-size: 13px;
 }
+
+/* Profile */
 
 .waiter-profile {
   display: flex;
   align-items: center;
   gap: 12px;
+  color: #493023;
   font-size: 14px;
+  font-weight: 500;
 }
 
 .waiter-avatar {
-  width: 38px;
-  height: 38px;
-  background: #9a6740;
-  color: white;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #9b7048, #64432e);
+  color: #ffffff;
   border-radius: 50%;
   display: grid;
   place-items: center;
+
+  transition: all 0.3s ease;
 }
+
+.waiter-avatar:hover {
+  transform: scale(1.12) rotate(5deg);
+  box-shadow: 0 5px 15px rgba(73, 48, 35, 0.25);
+}
+
+/* ================================
+   PAGE CONTENT
+================================ */
 
 .waiter-content {
   padding: 30px;
+  animation: contentEnter 0.65s ease both;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+/* ================================
+   KEYFRAME ANIMATIONS
+================================ */
+
+@keyframes sidebarEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes brandEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes contentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes indicatorEnter {
+  from {
+    height: 0;
+  }
+  to {
+    height: 60%;
+  }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
   .waiter-sidebar {
-    width: 180px;
-    padding: 20px 10px;
+    width: 240px;
+    min-width: 240px;
   }
 
   .waiter-header {
-    padding: 15px;
+    padding: 18px 22px;
   }
 
   .waiter-content {
-    padding: 15px;
+    padding: 22px;
   }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 650px) {
   .waiter-layout {
     flex-direction: column;
   }
 
   .waiter-sidebar {
     width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 20px 14px;
   }
 
   .waiter-brand {
-    margin-bottom: 20px;
+    padding-bottom: 18px;
   }
 
   .waiter-nav {
-    flex-direction: row;
+    gap: 5px;
+  }
+
+  .waiter-nav a,
+  .waiter-sidebar-footer a {
+    padding: 11px;
+  }
+
+  .waiter-nav {
     overflow-x: auto;
   }
 
-  .waiter-nav a {
-    white-space: nowrap;
+  .waiter-sidebar-footer {
+    margin-top: 15px;
   }
 
-  .waiter-sidebar-bottom {
-    display: none;
+  .waiter-header {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .waiter-header h2 {
+    font-size: 18px;
+  }
+
+  .waiter-profile {
+    font-size: 12px;
+  }
+
+  .waiter-content {
+    padding: 18px 14px;
+  }
+}
+
+/* ================================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .waiter-sidebar,
+  .waiter-brand,
+  .waiter-nav a,
+  .waiter-sidebar-footer,
+  .waiter-header,
+  .waiter-content {
+    animation: none !important;
+  }
+
+  .waiter-brand-icon,
+  .waiter-nav a,
+  .waiter-sidebar-footer a,
+  .waiter-avatar,
+  .waiter-nav a svg {
+    transition: none !important;
   }
 }

@@ -1,0 +1,250 @@
+
+.waiter-login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, #806047, transparent 40%),
+    linear-gradient(135deg, #211711, #493023, #211711);
+  font-family: "Segoe UI", sans-serif;
+  animation: waiterBackground 1s ease;
+}
+
+/* Login Card */
+.waiter-login-form {
+  width: 100%;
+  max-width: 430px;
+  padding: 45px 40px;
+  background: #fffaf4;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: waiterCardEntrance 0.8s cubic-bezier(.2,.8,.2,1) both;
+  transition: box-shadow 0.4s ease;
+}
+
+.waiter-login-form:hover {
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.38);
+}
+
+/* Login Icon */
+.waiter-login-form > svg {
+  display: block;
+  margin: 0 auto 8px;
+  color: #9a7045;
+  background: #f1e5d6;
+  padding: 12px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  animation: waiterIconFloat 3s ease-in-out infinite;
+}
+
+/* Heading */
+.waiter-login-form h1 {
+  color: #382419;
+  text-align: center;
+  font-size: 29px;
+  font-weight: 700;
+  margin: 0;
+  animation: waiterTextReveal 0.7s ease 0.2s both;
+}
+
+.waiter-login-form p {
+  color: #8a7769;
+  text-align: center;
+  font-size: 14px;
+  margin: 0 0 15px;
+  animation: waiterTextReveal 0.7s ease 0.3s both;
+}
+
+/* Labels */
+.waiter-login-form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #493326;
+  margin-bottom: -8px;
+}
+
+/* Input Groups */
+.waiter-input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e4d8ca;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 0 13px;
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease,
+              transform 0.3s ease;
+}
+
+.waiter-input-group:focus-within {
+  border-color: #a4774f;
+  box-shadow: 0 0 0 4px rgba(164, 119, 79, 0.14);
+  transform: translateY(-2px);
+}
+
+/* Input Fields */
+.waiter-input-group input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #382419;
+}
+
+.waiter-input-group input::placeholder {
+  color: #b2a397;
+}
+
+.waiter-input-group svg {
+  flex-shrink: 0;
+  color: #a4774f;
+  transition: transform 0.3s ease;
+}
+
+.waiter-input-group:focus-within svg {
+  transform: scale(1.12);
+}
+
+/* Password Toggle */
+.waiter-input-group button {
+  display: flex;
+  align-items: center;
+  border: none;
+  background: transparent;
+  color: #91745d;
+  cursor: pointer;
+  padding: 5px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.waiter-input-group button:hover {
+  color: #493326;
+  transform: scale(1.15);
+}
+
+/* Login Button */
+.waiter-login-form button[type="submit"] {
+  position: relative;
+  overflow: hidden;
+  margin-top: 12px;
+  padding: 15px;
+  background: linear-gradient(135deg, #9b7048, #64432e);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+/* Button Shine */
+.waiter-login-form button[type="submit"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.waiter-login-form button[type="submit"]:hover::before {
+  left: 130%;
+}
+
+.waiter-login-form button[type="submit"]:hover {
+  background: linear-gradient(135deg, #64432e, #382419);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(73, 51, 38, 0.3);
+}
+
+.waiter-login-form button[type="submit"]:active {
+  transform: scale(0.97);
+}
+
+/* Animations */
+@keyframes waiterCardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes waiterIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes waiterTextReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes waiterBackground {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .waiter-login-form {
+    padding: 35px 24px;
+  }
+
+  .waiter-login-form h1 {
+    font-size: 25px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .waiter-login-form,
+  .waiter-login-form > svg,
+  .waiter-login-form h1,
+  .waiter-login-form p,
+  .waiter-login-page {
+    animation: none;
+  }
+
+  .waiter-login-form *,
+  .waiter-login-form *::before {
+    transition: none !important;
+  }
+}

@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
 
 body {
   font-family: 'Poppins', sans-serif;
@@ -23,4 +24,53 @@ select {
   max-width: 1100px;
   margin: 0 auto;
   padding: 24px;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;   /* mela/keela izhukkum bodhu varra bounce white space */
+}
+
+#root {
+  margin: 0;
+  padding: 0;
+}
+
+.navbar {
+  position: fixed;
+  top: 16px;
+  margin-top: 0;
+}
+
+.hero {
+  margin-top: 0;
+}
+
+footer {
+  margin-bottom: 0;
+}
+footer {
+  margin-top: 0 !important;
+}
+
+#contact {
+  margin-bottom: 0 !important;
 }

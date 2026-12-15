@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 
 import SearchBar from "../components/SearchBar";
@@ -103,6 +104,7 @@ export default function MenuPage({ onAddToCart }) {
 
       {filteredItems.length > 0 ? (
         <FoodGrid
+          key={`${searchValue}-${category}-${foodType}-${maxPrice}-${sortBy}`}
           items={filteredItems}
           onCustomize={setSelectedItem}
         />

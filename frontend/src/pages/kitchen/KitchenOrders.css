@@ -1,6 +1,7 @@
 
 .kitchen-orders {
-  color: #3e2b20;
+  color: #382419;
+  animation: kitchenPageEnter 0.6s ease both;
 }
 
 .kitchen-orders-header {
@@ -10,10 +11,15 @@
 .kitchen-orders-header h2 {
   font-size: 26px;
   margin-bottom: 7px;
+  transition: color 0.3s ease;
+}
+
+.kitchen-orders-header h2:hover {
+  color: #9b7048;
 }
 
 .kitchen-orders-header p {
-  color: #89796d;
+  color: #8a7769;
   font-size: 14px;
 }
 
@@ -29,18 +35,46 @@
 .kitchen-stat-card {
   background: #fff;
   padding: 22px;
-  border-radius: 12px;
+  border-radius: 14px;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-  border-left: 4px solid #a8794d;
+  border-left: 4px solid #a4774f;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  animation: kitchenCardEnter 0.6s ease both;
+}
+
+.kitchen-stat-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.kitchen-stat-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.kitchen-stat-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.kitchen-stat-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px rgba(73, 48, 35, 0.13);
+  border-left-color: #d4a574;
 }
 
 .kitchen-stat-card h3 {
   font-size: 28px;
   margin-bottom: 6px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.kitchen-stat-card:hover h3 {
+  color: #a4774f;
+  transform: scale(1.08);
+  transform-origin: left center;
 }
 
 .kitchen-stat-card p {
-  color: #89796d;
+  color: #8a7769;
   font-size: 14px;
 }
 
@@ -50,11 +84,18 @@
   background: #fff;
   padding: 55px 20px;
   text-align: center;
-  border-radius: 12px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kitchen-empty:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(73, 48, 35, 0.1);
 }
 
 .kitchen-empty p {
-  color: #89796d;
+  color: #8a7769;
   margin-top: 8px;
 }
 
@@ -69,8 +110,39 @@
 .kitchen-order-card {
   background: #fff;
   padding: 20px;
-  border-radius: 12px;
+  border-radius: 14px;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f0e8df;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  animation: kitchenCardEnter 0.5s ease both;
+}
+
+/* Subtle top highlight */
+
+.kitchen-order-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #9b7048, #d4a574);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.kitchen-order-card:hover::before {
+  transform: scaleX(1);
+}
+
+.kitchen-order-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 28px rgba(73, 48, 35, 0.13);
+  border-color: #d4a574;
 }
 
 .kitchen-order-top {
@@ -83,11 +155,16 @@
 .kitchen-order-top h3 {
   font-size: 18px;
   margin-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+.kitchen-order-card:hover .kitchen-order-top h3 {
+  color: #9b7048;
 }
 
 .kitchen-order-top p,
 .kitchen-order-date {
-  color: #89796d;
+  color: #8a7769;
   font-size: 13px;
 }
 
@@ -104,6 +181,11 @@
   font-weight: 600;
   background: #fff0d5;
   color: #95651e;
+  transition: transform 0.25s ease;
+}
+
+.kitchen-order-card:hover .kitchen-status {
+  transform: scale(1.05);
 }
 
 .kitchen-status.preparing {
@@ -130,13 +212,25 @@
 
 .kitchen-food-items h4 {
   margin-bottom: 10px;
+  color: #493023;
 }
 
 .kitchen-food-item {
   display: flex;
   justify-content: space-between;
-  padding: 9px 0;
+  padding: 9px 8px;
   font-size: 14px;
+  border-radius: 6px;
+  transition: background 0.25s ease, padding 0.25s ease;
+}
+
+.kitchen-food-item:hover {
+  background: #faf4ed;
+  padding-left: 13px;
+}
+
+.kitchen-food-item strong {
+  color: #9b7048;
 }
 
 /* Action Buttons */
@@ -149,17 +243,24 @@
   width: 100%;
   padding: 12px;
   border: none;
-  border-radius: 7px;
-  background: #68452e;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #9b7048, #68452e);
   color: #fff;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.2s;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease;
 }
 
 .kitchen-order-action button:hover {
-  background: #4b3020;
+  background: linear-gradient(135deg, #68452e, #493023);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(73, 48, 35, 0.2);
+}
+
+.kitchen-order-action button:active {
+  transform: scale(0.97);
 }
 
 .kitchen-ready {
@@ -167,8 +268,32 @@
   color: #287443;
   padding: 12px;
   text-align: center;
-  border-radius: 7px;
+  border-radius: 9px;
   font-weight: 600;
+}
+
+/* Animations */
+
+@keyframes kitchenPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kitchenCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Responsive */
@@ -180,5 +305,16 @@
 
   .kitchen-order-list {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .kitchen-orders *,
+  .kitchen-orders *::before,
+  .kitchen-orders *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

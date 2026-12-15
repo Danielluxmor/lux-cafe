@@ -1,16 +1,17 @@
+
 import "./AdminLogin.css";
 import { useState } from "react";
-import { Lock, Mail, Eye, EyeOff } from "lucide-react";
+import { Lock, User, Eye, EyeOff } from "lucide-react";
 
 export default function AdminLogin() {
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    console.log("Admin Login:", { email, password });
+    console.log("Admin Login:", { username, password });
   };
 
   return (
@@ -21,14 +22,14 @@ export default function AdminLogin() {
         <h1>Admin Login</h1>
         <p>Welcome back to Lux Cafe Admin Panel</p>
 
-        <label>Email Address</label>
+        <label>Username</label>
         <div>
-          <Mail size={18} />
+          <User size={18} />
           <input
-            type="email"
-            placeholder="Enter your email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            type="text"
+            placeholder="Enter your username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
             required
           />
         </div>

@@ -1,141 +1,366 @@
 
+/* ================================
+   MAIN LAYOUT
+================================ */
+
 .kitchen-layout {
   display: flex;
   min-height: 100vh;
-  background: #f8f5f0;
-  color: #3e2b20;
+  background: #fffaf4;
+  color: #382419;
+  font-family: "Segoe UI", sans-serif;
+  overflow-x: hidden;
 }
 
-/* Sidebar */
+.kitchen-layout * {
+  box-sizing: border-box;
+}
+
+/* ================================
+   SIDEBAR
+================================ */
 
 .kitchen-sidebar {
-  width: 250px;
-  min-width: 250px;
-  background: #3e2b20;
-  color: #fff;
+  width: 270px;
+  min-width: 270px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #211711, #493023);
+  color: #fffaf4;
   display: flex;
   flex-direction: column;
-  padding: 25px 18px;
+  padding: 28px 16px 20px;
+  box-shadow: 5px 0 20px rgba(0, 0, 0, 0.12);
+
+  animation: sidebarEnter 0.65s ease both;
 }
 
-.kitchen-logo {
-  padding: 5px 10px 30px;
-  border-bottom: 1px solid #604a3b;
+/* ================================
+   BRAND
+================================ */
+
+.kitchen-brand {
+  text-align: center;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 250, 244, 0.13);
+  margin-bottom: 20px;
+
+  animation: brandEnter 0.7s ease 0.15s both;
 }
 
-.kitchen-logo h2 {
-  font-size: 23px;
-  letter-spacing: 3px;
-}
-
-.kitchen-logo p {
-  color: #c9aa83;
-  font-size: 13px;
-  margin-top: 5px;
-}
-
-/* Navigation */
-
-.kitchen-nav {
-  margin-top: 30px;
-}
-
-.kitchen-nav a {
+.kitchen-brand-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px 15px;
-  color: #e8ddd2;
-  text-decoration: none;
-  border-radius: 7px;
-  font-size: 14px;
-  transition: 0.2s;
+  justify-content: center;
+  color: #d4a574;
+  background: rgba(212, 165, 116, 0.15);
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  border-radius: 15px;
+  transition: all 0.35s ease;
 }
 
-.kitchen-nav a:hover {
-  background: #60432f;
+.kitchen-brand-icon:hover {
+  transform: rotate(-8deg) scale(1.1);
+  box-shadow: 0 0 20px rgba(212, 165, 116, 0.3);
 }
 
-.kitchen-nav a.active {
-  background: #795538;
-  color: #fff;
+.kitchen-brand h2 {
+  font-size: 24px;
+  margin: 0;
+  color: #fffaf4;
+  letter-spacing: 0.5px;
+}
+
+.kitchen-brand p {
+  color: #c5a58b;
+  font-size: 10px;
+  margin: 7px 0 0;
+  letter-spacing: 2px;
   font-weight: 600;
 }
 
-.kitchen-sidebar-footer {
-  margin-top: auto;
-  padding: 20px 10px 5px;
-  border-top: 1px solid #604a3b;
-  color: #c9aa83;
-  font-size: 12px;
+/* ================================
+   NAVIGATION
+================================ */
+
+.kitchen-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-/* Main Content */
+.kitchen-nav-heading {
+  color: #ad8c72;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 20px 12px 9px;
+}
+
+/* Navigation Links */
+
+.kitchen-nav a,
+.kitchen-sidebar-footer a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #e1d4c8;
+  text-decoration: none;
+  padding: 12px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+/* Entrance Animation */
+
+.kitchen-nav a {
+  animation: navEnter 0.5s ease both;
+  animation-delay: 0.12s;
+}
+
+/* Icons */
+
+.kitchen-nav a svg,
+.kitchen-sidebar-footer a svg {
+  flex-shrink: 0;
+  color: #c5a58b;
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+
+.kitchen-nav a:hover,
+.kitchen-sidebar-footer a:hover {
+  background: rgba(212, 165, 116, 0.13);
+  color: #ffffff;
+  transform: translateX(5px);
+}
+
+.kitchen-nav a:hover svg,
+.kitchen-sidebar-footer a:hover svg {
+  color: #d4a574;
+  transform: scale(1.13);
+}
+
+/* Active Link */
+
+.kitchen-nav a.active {
+  background: linear-gradient(135deg, #a4774f, #765033);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.kitchen-nav a.active svg {
+  color: #ffffff;
+}
+
+/* Active Indicator */
+
+.kitchen-nav a.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  height: 60%;
+  width: 3px;
+  background: #fffaf4;
+  border-radius: 0 5px 5px 0;
+  animation: indicatorEnter 0.35s ease;
+}
+
+/* ================================
+   SIDEBAR FOOTER
+================================ */
+
+.kitchen-sidebar-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 250, 244, 0.15);
+
+  animation: brandEnter 0.7s ease 0.4s both;
+}
+
+.kitchen-footer-info {
+  padding: 15px 12px 0;
+}
+
+.kitchen-footer-info p {
+  color: #fffaf4;
+  font-size: 12px;
+  margin: 0 0 5px;
+}
+
+.kitchen-footer-info span {
+  color: #c5a58b;
+  font-size: 11px;
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
 
 .kitchen-main {
   flex: 1;
   min-width: 0;
+  min-height: 100vh;
+  background: #fffaf4;
 }
 
-/* Topbar */
+/* ================================
+   HEADER
+================================ */
 
-.kitchen-topbar {
-  min-height: 75px;
-  background: #fff;
-  padding: 15px 25px;
+.kitchen-header {
+  min-height: 90px;
+  background: #ffffff;
+  padding: 18px 30px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 15px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid #e4d8ca;
+
+  animation: contentEnter 0.65s ease both;
 }
 
-.kitchen-topbar h3 {
-  font-size: 18px;
-}
-
-.kitchen-topbar p {
-  color: #89796d;
-  font-size: 12px;
-  margin-top: 5px;
-}
-
-/* User Information */
-
-.kitchen-user {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.kitchen-user-icon {
-  width: 40px;
-  height: 40px;
-  background: #f5eadc;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.kitchen-header h2 {
+  margin: 0 0 5px;
+  color: #382419;
   font-size: 21px;
 }
 
-.kitchen-user strong {
+.kitchen-header p {
+  margin: 0;
+  color: #8a7769;
   font-size: 13px;
 }
 
-.kitchen-user p {
+/* Profile */
+
+.kitchen-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kitchen-profile-info strong {
+  color: #493023;
+  font-size: 13px;
+}
+
+.kitchen-profile-info p {
+  color: #8a7769;
   font-size: 11px;
-  color: #89796d;
   margin-top: 3px;
 }
 
-/* Page Content */
-
-.kitchen-content {
-  padding: 25px;
+.kitchen-avatar {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #9b7048, #64432e);
+  color: #ffffff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: all 0.3s ease;
 }
 
-/* Responsive */
+.kitchen-avatar:hover {
+  transform: scale(1.12) rotate(5deg);
+  box-shadow: 0 5px 15px rgba(73, 48, 35, 0.25);
+}
+
+/* ================================
+   PAGE CONTENT
+================================ */
+
+.kitchen-content {
+  padding: 30px;
+  animation: contentEnter 0.65s ease both;
+}
+
+/* ================================
+   KEYFRAME ANIMATIONS
+================================ */
+
+@keyframes sidebarEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes brandEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes navEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes contentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes indicatorEnter {
+  from {
+    height: 0;
+  }
+  to {
+    height: 60%;
+  }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 900px) {
+  .kitchen-sidebar {
+    width: 240px;
+    min-width: 240px;
+  }
+
+  .kitchen-header {
+    padding: 18px 22px;
+  }
+
+  .kitchen-content {
+    padding: 22px;
+  }
+}
 
 @media (max-width: 650px) {
   .kitchen-layout {
@@ -145,26 +370,60 @@
   .kitchen-sidebar {
     width: 100%;
     min-width: 0;
-    padding: 15px;
+    min-height: auto;
+    padding: 20px 14px;
   }
 
-  .kitchen-logo {
-    padding-bottom: 15px;
+  .kitchen-brand {
+    padding-bottom: 18px;
   }
 
   .kitchen-nav {
-    margin-top: 15px;
+    gap: 5px;
+  }
+
+  .kitchen-nav a,
+  .kitchen-sidebar-footer a {
+    padding: 11px;
   }
 
   .kitchen-sidebar-footer {
-    display: none;
+    margin-top: 15px;
   }
 
-  .kitchen-topbar {
+  .kitchen-header {
     padding: 15px;
+    gap: 12px;
+  }
+
+  .kitchen-header h2 {
+    font-size: 18px;
   }
 
   .kitchen-content {
-    padding: 15px;
+    padding: 18px 14px;
+  }
+}
+
+/* ================================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .kitchen-sidebar,
+  .kitchen-brand,
+  .kitchen-nav a,
+  .kitchen-sidebar-footer,
+  .kitchen-header,
+  .kitchen-content {
+    animation: none !important;
+  }
+
+  .kitchen-brand-icon,
+  .kitchen-nav a,
+  .kitchen-sidebar-footer a,
+  .kitchen-avatar,
+  .kitchen-nav a svg {
+    transition: none !important;
   }
 }
