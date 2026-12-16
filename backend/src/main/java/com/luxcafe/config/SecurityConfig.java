@@ -60,8 +60,10 @@ public class SecurityConfig {
             HttpSecurity http) throws Exception {
 
         http
+            // Disable CSRF for REST APIs
             .csrf(csrf -> csrf.disable())
 
+            // JWT authentication is stateless
             .sessionManagement(session ->
                 session.sessionCreationPolicy(
                     SessionCreationPolicy.STATELESS
@@ -72,20 +74,23 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
+                // Allow CORS preflight requests
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-               // PUBLIC APIs
-.requestMatchers(
-    "/api/auth/**",
-    "/api/customers/register",
-    "/ws",
-    "/ws/**"
-).permitAll()
-
+                // PUBLIC APIs
                 .requestMatchers(
-                    "/api/food-items/**",
-                    "/api/categories/**"
+                    "/api/auth/**",
+                    "/api/customers/register",
+                    "/ws",
+                    "/ws/**"
                 ).permitAll()
+
+                // CUSTOMERS CAN VIEW AVAILABLE MENU
+.requestMatchers(
+    HttpMethod.GET,
+    "/api/food-items/available",
+    "/api/categories/active"
+).permitAll()
 
                 // CUSTOMERS CAN VIEW AVAILABLE TABLES
                 .requestMatchers(
@@ -93,7 +98,13 @@ public class SecurityConfig {
                     "/api/tables/status/AVAILABLE"
                 ).permitAll()
 
-                // ADMIN ONLY
+                // ADMIN ONLY - MENU MANAGEMENT
+                .requestMatchers(
+                    "/api/food-items/**",
+                    "/api/categories/**"
+                ).hasRole("ADMIN")
+
+                // ADMIN ONLY - ADMIN AND TABLE MANAGEMENT
                 .requestMatchers(
                     "/api/admin/**",
                     "/api/tables/**"
@@ -113,6 +124,7 @@ public class SecurityConfig {
                 .anyRequest().authenticated()
             )
 
+            // Add JWT filter
             .addFilterBefore(
                 jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class

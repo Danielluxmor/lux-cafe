@@ -1,0 +1,20 @@
+name: Lux Cafe Local
+values:
+  - key: base_url
+    value: 'http://localhost:8080'
+  - key: token
+    secret: true
+    source:
+      provider: postman
+      postman:
+        type: local
+        secretId: d2deb50a-29d3-4b27-9301-cfb62e67b468
+        vaultId: local
+  - key: admin_email
+    value: ''
+  - key: admin_password
+    value: ''
+  - key: kitchen_email
+    value: ''
+  - key: kitchen_password
+    value: ''
