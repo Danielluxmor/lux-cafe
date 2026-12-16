@@ -142,7 +142,9 @@ public class OrderService {
         Order finalOrder = orderRepository.save(savedOrder);
 
         if (restaurantTable != null) {
+
             restaurantTable.setStatus(TableStatus.OCCUPIED);
+
             tableRepository.save(restaurantTable);
         }
 
@@ -150,12 +152,14 @@ public class OrderService {
     }
 
     // GET ALL ORDERS
+    @Transactional(readOnly = true)
     public List<Order> getAllOrders() {
 
         return orderRepository.findAll();
     }
 
     // GET ORDER BY ID
+    @Transactional(readOnly = true)
     public Order getOrderById(Long id) {
 
         return orderRepository.findById(id)
@@ -177,6 +181,7 @@ public class OrderService {
 
         if (!List.of("PENDING", "COMPLETED", "CANCELLED")
                 .contains(newStatus)) {
+
             throw new IllegalArgumentException(
                     "Invalid order status. Allowed: PENDING, COMPLETED, CANCELLED");
         }
@@ -186,14 +191,53 @@ public class OrderService {
         String currentStatus = order.getOrderStatus();
 
         if ("CANCELLED".equalsIgnoreCase(currentStatus)) {
+
             throw new IllegalArgumentException(
                     "Cancelled order cannot be updated");
         }
 
         if ("COMPLETED".equalsIgnoreCase(currentStatus)
                 && !"COMPLETED".equals(newStatus)) {
+
             throw new IllegalArgumentException(
                     "Completed order cannot change its status");
+        }
+
+        // HANDLE CANCELLATION THROUGH THE SAME BUSINESS RULES
+        if ("CANCELLED".equals(newStatus)) {
+
+            cancelOrderItems(order);
+
+            order.setOrderStatus("CANCELLED");
+
+            Order cancelledOrder = orderRepository.save(order);
+
+            releaseTableIfNoActiveOrders(order);
+
+            return cancelledOrder;
+        }
+
+        // VALIDATE ITEMS BEFORE COMPLETING ORDER
+        if ("COMPLETED".equals(newStatus)) {
+
+            List<OrderItem> items =
+                    orderItemRepository.findByOrderId(id);
+
+            if (items.isEmpty()) {
+
+                throw new IllegalArgumentException(
+                        "Order without items cannot be completed");
+            }
+
+            boolean allServed = items.stream()
+                    .allMatch(item ->
+                            item.getItemStatus() == OrderItemStatus.SERVED);
+
+            if (!allServed) {
+
+                throw new IllegalArgumentException(
+                        "Order cannot be completed until all items are served");
+            }
         }
 
         order.setOrderStatus(newStatus);
@@ -201,6 +245,7 @@ public class OrderService {
         Order updatedOrder = orderRepository.save(order);
 
         if ("COMPLETED".equals(newStatus)) {
+
             releaseTableIfNoActiveOrders(order);
         }
 
@@ -214,20 +259,44 @@ public class OrderService {
         Order order = getOrderById(id);
 
         if ("CANCELLED".equalsIgnoreCase(order.getOrderStatus())) {
+
             throw new IllegalArgumentException(
                     "Order is already cancelled");
         }
 
         if ("COMPLETED".equalsIgnoreCase(order.getOrderStatus())) {
+
             throw new IllegalArgumentException(
                     "Completed order cannot be cancelled");
         }
 
+        // CANCEL ALL UNSERVED ITEMS
+        cancelOrderItems(order);
+
+        // UPDATE ORDER STATUS
         order.setOrderStatus("CANCELLED");
 
         orderRepository.save(order);
 
+        // RELEASE RESTAURANT TABLE
         releaseTableIfNoActiveOrders(order);
+    }
+
+    // CANCEL ALL ITEMS EXCEPT ALREADY SERVED ITEMS
+    private void cancelOrderItems(Order order) {
+
+        List<OrderItem> items =
+                orderItemRepository.findByOrderId(order.getId());
+
+        for (OrderItem item : items) {
+
+            if (item.getItemStatus() != OrderItemStatus.SERVED) {
+
+                item.setItemStatus(OrderItemStatus.CANCELLED);
+            }
+        }
+
+        orderItemRepository.saveAll(items);
     }
 
     // RELEASE TABLE ONLY WHEN NO OTHER ACTIVE ORDERS EXIST

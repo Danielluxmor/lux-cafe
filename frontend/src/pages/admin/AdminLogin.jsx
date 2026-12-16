@@ -1,6 +1,6 @@
-
 import "./AdminLogin.css";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Lock,
   User,
@@ -13,14 +13,41 @@ import {
   ChartNoAxesCombined,
 } from "lucide-react";
 
+import authService from "../../services/authService";
+
 export default function AdminLogin() {
+  const navigate = useNavigate();
+
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Admin Login:", { username, password });
+
+    setError("");
+    setLoading(true);
+
+    try {
+      await authService.login(username, password, "ADMIN");
+
+      // Login successful
+      navigate("/admin/dashboard", { replace: true });
+
+    } catch (err) {
+      const message =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        err.message ||
+        "Login failed. Please check your credentials.";
+
+      setError(message);
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -109,10 +136,10 @@ export default function AdminLogin() {
               <p>Login to access your admin dashboard</p>
             </div>
 
-            {/* USERNAME */}
+            {/* EMAIL */}
             <div className="admin-floating-field">
               <label htmlFor="admin-username">
-                Username
+                Email Address
               </label>
 
               <div className="admin-input-wrapper">
@@ -120,10 +147,11 @@ export default function AdminLogin() {
 
                 <input
                   id="admin-username"
-                  type="text"
+                  type="email"
                   placeholder=" "
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
+                  autoComplete="username"
                   required
                 />
               </div>
@@ -144,6 +172,7 @@ export default function AdminLogin() {
                   placeholder=" "
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
                   required
                 />
 
@@ -166,11 +195,22 @@ export default function AdminLogin() {
               </div>
             </div>
 
+            {/* ERROR MESSAGE */}
+            {error && (
+              <div
+                className="admin-login-error"
+                role="alert"
+              >
+                {error}
+              </div>
+            )}
+
             <button
               type="submit"
               className="admin-login-button"
+              disabled={loading}
             >
-              LOGIN
+              {loading ? "LOGGING IN..." : "LOGIN"}
             </button>
 
             <div className="admin-login-divider">

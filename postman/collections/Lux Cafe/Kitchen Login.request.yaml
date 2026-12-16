@@ -1,0 +1,32 @@
+$kind: http-request
+method: POST
+url: "{{base_url}}/api/auth/login"
+auth:
+  type: noauth
+order: 3000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{kitchen_email}}",
+      "password": "{{kitchen_password}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Kitchen login successful', function () {
+        pm.response.to.have.status(200);
+      });
+
+      const json = pm.response.json();
+
+      pm.test('User role is KITCHEN', function () {
+        pm.expect(json.role).to.eql('KITCHEN');
+      });
+
+      if (json.token) {
+        pm.environment.set('token', json.token);
+      }
+    language: text/javascript

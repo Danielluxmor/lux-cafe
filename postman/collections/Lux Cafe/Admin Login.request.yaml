@@ -1,0 +1,39 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/auth/login'
+order: 1000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{admin_email}}",
+      "password": "{{admin_password}}"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test('Response is JSON', function () {
+        pm.response.to.be.json;
+      });
+
+      const json = pm.response.json();
+
+      pm.test('Response has token, tokenType, id, fullName, email and role', function () {
+        pm.expect(json).to.have.property('token').that.is.a('string').and.is.not.empty;
+        pm.expect(json).to.have.property('tokenType', 'Bearer');
+        pm.expect(json).to.have.property('id');
+        pm.expect(json).to.have.property('fullName');
+        pm.expect(json.email).to.be.a('string').and.not.empty;
+        pm.expect(json).to.have.property('role', 'ADMIN');
+      });
+
+      if (json.token) {
+        pm.environment.set('token', json.token);
+      }

@@ -1,0 +1,43 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/api/admin/dashboard'
+order: 2000
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test('Response time is under 1000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      pm.test('Response has all dashboard fields as non-negative numbers', function () {
+        const json = pm.response.json();
+        const fields = [
+          'totalOrders',
+          'totalCustomers',
+          'totalFoodItems',
+          'totalRevenue',
+          'pendingOrders',
+          'preparingOrders',
+          'completedOrders'
+        ];
+        fields.forEach(function (field) {
+          pm.expect(json, field).to.have.property(field).that.is.a('number');
+          pm.expect(json[field], field).to.be.at.least(0);
+        });
+      });
+
+      pm.test('Order status counts do not exceed total orders', function () {
+        const json = pm.response.json();
+        pm.expect(json.pendingOrders + json.preparingOrders + json.completedOrders)
+          .to.be.at.most(json.totalOrders);
+      });
