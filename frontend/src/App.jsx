@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import {
   Routes,
@@ -91,8 +90,24 @@ function CustomerLayout({
 
 
 function App() {
-  const [cartItems, setCartItems] = useState([]);
+  // Cart is saved in the browser so a page refresh does not empty it
+  const [cartItems, setCartItems] = useState(() => {
+    try {
+      const saved = localStorage.getItem("luxCafeCart");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const [showCart, setShowCart] = useState(false);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("luxCafeCart", JSON.stringify(cartItems));
+    } catch {
+      /* storage not available - ignore */
+    }
+  }, [cartItems]);
 
   // Track current route
   const location = useLocation();

@@ -17,10 +17,13 @@ function FoodCard({ item, onCustomize, style }) {
       {/* Food Details */}
       <div className="food-card-content">
 
-        {/* Food Name and Veg / Non-Veg Indicator */}
+        {/* Food Name */}
         <div className="food-name-row">
           <h3>{item.name}</h3>
+        </div>
 
+        {/* Veg / Non-Veg + Availability */}
+        <div className="food-badges">
           <span
             className={`food-type-indicator ${
               item.type === "Veg"
@@ -31,6 +34,15 @@ function FoodCard({ item, onCustomize, style }) {
           >
             <span className="food-type-dot"></span>
             {item.type}
+          </span>
+
+          <span
+            className={`food-availability ${
+              item.available ? "available" : "unavailable"
+            }`}
+          >
+            <span className="food-availability-dot"></span>
+            {item.available ? "Available" : "Out of Stock"}
           </span>
         </div>
 

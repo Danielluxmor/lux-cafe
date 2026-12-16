@@ -3,6 +3,7 @@ import { Search } from "lucide-react";
 export default function SearchBar({
   searchTerm = "",
   onSearchChange = () => {},
+  actions = null,
 }) {
   return (
     <div className="search-bar">
@@ -14,6 +15,9 @@ export default function SearchBar({
         value={searchTerm}
         onChange={(e) => onSearchChange(e.target.value)}
       />
+
+      {/* Optional slot on the right side (e.g. filter button) */}
+      {actions}
     </div>
   );
 }

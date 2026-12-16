@@ -1,7 +1,29 @@
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 
+import SearchBar from "./SearchBar";
 import "./FilterSection.css";
 
+const SORT_OPTIONS = [
+  { value: "default", label: "Default" },
+  { value: "price-low", label: "Price: Low to High" },
+  { value: "price-high", label: "Price: High to Low" },
+  { value: "popular", label: "Most Popular" },
+  { value: "name-asc", label: "Name: A to Z" },
+  { value: "name-desc", label: "Name: Z to A" },
+];
+
+const foodTypeLabel = (type) =>
+  type === "Veg"
+    ? "Vegetarian"
+    : type === "Non-Veg"
+    ? "Non-Vegetarian"
+    : type;
+
 export default function FilterSection({
+  searchTerm = "",
+  onSearchChange = () => {},
+
   foodType = "All",
   foodTypes = [],
   onFoodTypeChange,
@@ -30,157 +52,374 @@ export default function FilterSection({
   const minLimit = priceBounds.min;
   const maxLimit = priceBounds.max;
 
-  const handleMinChange = (value) => {
-    onMinPriceChange(Math.min(Number(value), maxPrice));
+  const [open, setOpen] = useState(false);
+
+  // Draft values - changed inside the drawer, applied only on "Apply Filters"
+  const [draft, setDraft] = useState({
+    foodType,
+    availability,
+    rating,
+    sortBy,
+    minPrice,
+    maxPrice,
+  });
+
+  const minChanged = minPrice !== minLimit;
+  const maxChanged = maxPrice !== maxLimit;
+
+  // Filters that live inside the drawer (shown as red badge on the icon)
+  const appliedFilters = [
+    foodType !== "All" && {
+      key: "foodType",
+      label: foodTypeLabel(foodType),
+      remove: () => onFoodTypeChange("All"),
+    },
+    availability !== "All" && {
+      key: "availability",
+      label: availability,
+      remove: () => onAvailabilityChange("All"),
+    },
+    rating !== "All" && {
+      key: "rating",
+      label: `${rating}+ Stars`,
+      remove: () => onRatingChange("All"),
+    },
+    (minChanged || maxChanged) && {
+      key: "price",
+      label:
+        minChanged && maxChanged
+          ? `₹${minPrice} – ₹${maxPrice}`
+          : minChanged
+          ? `From ₹${minPrice}`
+          : `Up to ₹${maxPrice}`,
+      remove: () => {
+        onMinPriceChange(minLimit);
+        onMaxPriceChange(maxLimit);
+      },
+    },
+    sortBy !== "default" && {
+      key: "sort",
+      label:
+        SORT_OPTIONS.find((option) => option.value === sortBy)?.label ||
+        sortBy,
+      remove: () => onSortChange("default"),
+    },
+  ].filter(Boolean);
+
+  const openDrawer = () => {
+    setDraft({
+      foodType,
+      availability,
+      rating,
+      sortBy,
+      // empty box = no limit
+      minPrice: minChanged ? String(minPrice) : "",
+      maxPrice: maxChanged ? String(maxPrice) : "",
+    });
+    setOpen(true);
   };
 
-  const handleMaxChange = (value) => {
-    onMaxPriceChange(Math.max(Number(value), minPrice));
+  const closeDrawer = () => setOpen(false);
+
+  const updateDraft = (key, value) =>
+    setDraft((previous) => ({ ...previous, [key]: value }));
+
+  const applyFilters = () => {
+    // empty box -> no limit (falls back to the lowest / highest menu price)
+    let low =
+      draft.minPrice === "" ? minLimit : Math.max(Number(draft.minPrice), 0);
+    let high =
+      draft.maxPrice === "" ? maxLimit : Math.max(Number(draft.maxPrice), 0);
+
+    // if the customer types min bigger than max, swap them
+    if (low > high) [low, high] = [high, low];
+
+    onFoodTypeChange(draft.foodType);
+    onAvailabilityChange(draft.availability);
+    onRatingChange(draft.rating);
+    onSortChange(draft.sortBy);
+    onMinPriceChange(low);
+    onMaxPriceChange(high);
+    closeDrawer();
   };
+
+  const clearAll = () => {
+    onClearFilters();
+    closeDrawer();
+  };
+
+  // Close drawer with Escape and stop the page behind from scrolling
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  const filterButton = (
+    <button
+      type="button"
+      className="filter-trigger"
+      onClick={openDrawer}
+      aria-label={
+        appliedFilters.length > 0
+          ? `Open filters, ${appliedFilters.length} active`
+          : "Open filters"
+      }
+      aria-haspopup="dialog"
+    >
+      <Menu size={20} />
+
+      {appliedFilters.length > 0 && (
+        <span className="filter-badge">{appliedFilters.length}</span>
+      )}
+    </button>
+  );
 
   return (
-    <section className="filter-section">
-      <div className="filter-heading">
-        <div>
-          <h3>Filter Menu</h3>
-          <span>{resultCount} items found</span>
-        </div>
+    <section className="menu-toolbar">
+      <SearchBar
+        searchTerm={searchTerm}
+        onSearchChange={onSearchChange}
+        actions={filterButton}
+      />
 
-        <button
-          className="clear-filter-btn"
-          onClick={onClearFilters}
-          disabled={activeFilters === 0}
-        >
-          Clear All {activeFilters > 0 && `(${activeFilters})`}
-        </button>
-      </div>
+      <div className="toolbar-info">
+        <span className="result-count">{resultCount} items found</span>
 
-      <div className="filter-controls">
-
-        {/* FOOD TYPE - GENERATED FROM MENU DATA */}
-        <div className="filter-group">
-          <label htmlFor="foodType">Food Type</label>
-
-          <select
-            id="foodType"
-            value={foodType}
-            onChange={(e) => onFoodTypeChange(e.target.value)}
-          >
-            <option value="All">All Food</option>
-
-            {foodTypes.map((type) => (
-              <option key={type} value={type}>
-                {type === "Veg" ? "Vegetarian" :
-                 type === "Non-Veg" ? "Non-Vegetarian" : type}
-              </option>
+        {appliedFilters.length > 0 && (
+          <div className="active-chips">
+            {appliedFilters.map((filter) => (
+              <button
+                type="button"
+                key={filter.key}
+                className="active-chip"
+                onClick={filter.remove}
+                aria-label={`Remove filter ${filter.label}`}
+              >
+                {filter.label} <X size={13} />
+              </button>
             ))}
-          </select>
-        </div>
-
-        {/* AVAILABILITY - GENERATED FROM MENU DATA */}
-        <div className="filter-group">
-          <label htmlFor="availability">Availability</label>
-
-          <select
-            id="availability"
-            value={availability}
-            onChange={(e) => onAvailabilityChange(e.target.value)}
-          >
-            <option value="All">All Items</option>
-
-            {availabilityOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* RATING - GENERATED FROM AVAILABLE RATINGS */}
-        {ratingOptions.length > 0 && (
-          <div className="filter-group">
-            <label htmlFor="rating">Customer Rating</label>
-
-            <select
-              id="rating"
-              value={rating}
-              onChange={(e) => onRatingChange(e.target.value)}
-            >
-              <option value="All">All Ratings</option>
-
-              {ratingOptions.map((value) => (
-                <option key={value} value={String(value)}>
-                  {value}+ Stars
-                </option>
-              ))}
-            </select>
           </div>
         )}
+      </div>
 
-        {/* SORTING - FIXED ACTIONS */}
-        <div className="filter-group">
-          <label htmlFor="sortBy">Sort By</label>
-
-          <select
-            id="sortBy"
-            value={sortBy}
-            onChange={(e) => onSortChange(e.target.value)}
+      {/* FILTER DRAWER (right side) */}
+      {open && (
+        <div className="filter-overlay" onClick={closeDrawer}>
+          <aside
+            className="filter-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filter menu"
+            onClick={(event) => event.stopPropagation()}
           >
-            <option value="default">Default</option>
-            <option value="price-low">Price: Low to High</option>
-            <option value="price-high">Price: High to Low</option>
-            <option value="popular">Most Popular</option>
-            <option value="name-asc">Name: A to Z</option>
-            <option value="name-desc">Name: Z to A</option>
-          </select>
+            <div className="drawer-header">
+              <div>
+                <h3>Filter Menu</h3>
+                <span>{resultCount} items found</span>
+              </div>
+
+              <button
+                type="button"
+                className="drawer-close"
+                onClick={closeDrawer}
+                aria-label="Close filters"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="drawer-body">
+              {/* FOOD TYPE - GENERATED FROM MENU DATA */}
+              <div className="drawer-group">
+                <h4>Food Type</h4>
+
+                <div className="option-chips">
+                  {["All", ...foodTypes].map((type) => (
+                    <button
+                      type="button"
+                      key={type}
+                      className={`option-chip ${
+                        draft.foodType === type ? "selected" : ""
+                      }`}
+                      aria-pressed={draft.foodType === type}
+                      onClick={() => updateDraft("foodType", type)}
+                    >
+                      {type === "All" ? "All Food" : foodTypeLabel(type)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* AVAILABILITY - GENERATED FROM MENU DATA */}
+              <div className="drawer-group">
+                <h4>Availability</h4>
+
+                <div className="option-chips">
+                  <button
+                    type="button"
+                    className={`option-chip ${
+                      draft.availability === "All" ? "selected" : ""
+                    }`}
+                    aria-pressed={draft.availability === "All"}
+                    onClick={() => updateDraft("availability", "All")}
+                  >
+                    All Items
+                  </button>
+
+                  {availabilityOptions.map((option) => (
+                    <button
+                      type="button"
+                      key={option.value}
+                      className={`option-chip ${
+                        draft.availability === option.value ? "selected" : ""
+                      }`}
+                      aria-pressed={draft.availability === option.value}
+                      onClick={() =>
+                        updateDraft("availability", option.value)
+                      }
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* RATING - GENERATED FROM AVAILABLE RATINGS */}
+              {ratingOptions.length > 0 && (
+                <div className="drawer-group">
+                  <h4>Customer Rating</h4>
+
+                  <div className="option-chips">
+                    <button
+                      type="button"
+                      className={`option-chip ${
+                        draft.rating === "All" ? "selected" : ""
+                      }`}
+                      aria-pressed={draft.rating === "All"}
+                      onClick={() => updateDraft("rating", "All")}
+                    >
+                      All Ratings
+                    </button>
+
+                    {ratingOptions.map((value) => (
+                      <button
+                        type="button"
+                        key={value}
+                        className={`option-chip ${
+                          draft.rating === String(value) ? "selected" : ""
+                        }`}
+                        aria-pressed={draft.rating === String(value)}
+                        onClick={() => updateDraft("rating", String(value))}
+                      >
+                        {value}+ Stars
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* PRICE RANGE - only Minimum and Maximum (empty = no limit) */}
+              <div className="drawer-group">
+                <h4>Price Range</h4>
+
+                <div className="price-inputs">
+                  <div className="price-input-item">
+                    <label htmlFor="minPrice">Minimum</label>
+
+                    <div className="price-input-box">
+                      <span>₹</span>
+                      <input
+                        id="minPrice"
+                        type="number"
+                        inputMode="numeric"
+                        min="0"
+                        placeholder="Min"
+                        value={draft.minPrice}
+                        onChange={(e) =>
+                          updateDraft("minPrice", e.target.value)
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <span className="price-dash">–</span>
+
+                  <div className="price-input-item">
+                    <label htmlFor="maxPrice">Maximum</label>
+
+                    <div className="price-input-box">
+                      <span>₹</span>
+                      <input
+                        id="maxPrice"
+                        type="number"
+                        inputMode="numeric"
+                        min="0"
+                        placeholder="Max"
+                        value={draft.maxPrice}
+                        onChange={(e) =>
+                          updateDraft("maxPrice", e.target.value)
+                        }
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* SORTING - FIXED ACTIONS */}
+              <div className="drawer-group">
+                <h4>Sort By</h4>
+
+                <div className="option-chips">
+                  {SORT_OPTIONS.map((option) => (
+                    <button
+                      type="button"
+                      key={option.value}
+                      className={`option-chip ${
+                        draft.sortBy === option.value ? "selected" : ""
+                      }`}
+                      aria-pressed={draft.sortBy === option.value}
+                      onClick={() => updateDraft("sortBy", option.value)}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="drawer-footer">
+              <button
+                type="button"
+                className="clear-filter-btn"
+                onClick={clearAll}
+                disabled={activeFilters === 0}
+              >
+                Clear All {activeFilters > 0 && `(${activeFilters})`}
+              </button>
+
+              <button
+                type="button"
+                className="apply-filter-btn"
+                onClick={applyFilters}
+              >
+                Apply Filters
+              </button>
+            </div>
+          </aside>
         </div>
-
-      </div>
-
-      {/* DYNAMIC PRICE RANGE */}
-      <div className="price-filter">
-        <div className="price-heading">
-          <label>Price Range</label>
-          <span>₹{minPrice} – ₹{maxPrice}</span>
-        </div>
-
-        <div className="price-sliders">
-          <div className="price-slider-item">
-            <label htmlFor="minPrice">Minimum Price</label>
-
-            <input
-              id="minPrice"
-              type="range"
-              min={minLimit}
-              max={maxLimit}
-              step="5"
-              value={minPrice}
-              onChange={(e) => handleMinChange(e.target.value)}
-              disabled={minLimit === maxLimit}
-            />
-          </div>
-
-          <div className="price-slider-item">
-            <label htmlFor="maxPrice">Maximum Price</label>
-
-            <input
-              id="maxPrice"
-              type="range"
-              min={minLimit}
-              max={maxLimit}
-              step="5"
-              value={maxPrice}
-              onChange={(e) => handleMaxChange(e.target.value)}
-              disabled={minLimit === maxLimit}
-            />
-          </div>
-        </div>
-
-        <div className="price-limits">
-          <span>₹{minLimit}</span>
-          <span>₹{maxLimit}</span>
-        </div>
-      </div>
+      )}
     </section>
   );
 }

@@ -1,8 +1,6 @@
-
 import "./MenuPage.css";
 import { useState, useMemo } from "react";
 
-import SearchBar from "../components/SearchBar";
 import CategoryTabs from "../components/CategoryTabs";
 import FilterSection from "../components/FilterSection";
 import FoodGrid from "../components/FoodGrid";
@@ -219,17 +217,11 @@ export default function MenuPage({ onAddToCart }) {
       <h1>Our Food Menu</h1>
       <p>Discover delicious food at Lux Cafe</p>
 
-      <SearchBar
+      {/* SEARCH BAR + FILTER BUTTON (white panel) */}
+      <FilterSection
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
-      />
 
-      <CategoryTabs
-        selectedCategory={category}
-        onCategoryChange={setCategory}
-      />
-
-      <FilterSection
         foodType={foodType}
         foodTypes={foodTypes}
         onFoodTypeChange={setFoodType}
@@ -254,6 +246,12 @@ export default function MenuPage({ onAddToCart }) {
         onClearFilters={clearFilters}
         resultCount={filteredItems.length}
         activeFilters={activeFilters}
+      />
+
+      {/* CATEGORY CIRCLES (below the panel) */}
+      <CategoryTabs
+        selectedCategory={category}
+        onCategoryChange={setCategory}
       />
 
       {/* FOOD RESULTS */}

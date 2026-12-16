@@ -5,8 +5,10 @@
   isolation: isolate;
   overflow: hidden;
   min-height: 100vh;
-  margin-top: -120px;
-  padding: 120px 20px 0;
+  min-height: 100svh;
+  /* pull the hero up exactly behind the floating navbar, so it fills the screen */
+  margin-top: calc(-1 * var(--header-offset, 106px));
+  padding: var(--header-offset, 106px) 20px 0;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;

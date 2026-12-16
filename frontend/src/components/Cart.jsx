@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Smartphone,
   CreditCard,
@@ -10,10 +9,38 @@ import {
   Plus,
   Minus,
   ArrowRight,
+  ArrowLeft,
   X,
 } from "lucide-react";
 
 import "./Cart.css";
+
+const STEPS = [
+  { key: "cart", label: "Cart" },
+  { key: "details", label: "Details" },
+  { key: "pay", label: "Pay" },
+];
+
+const PAYMENT_METHODS = [
+  {
+    name: "UPI",
+    title: "UPI",
+    description: "Google Pay, PhonePe, Paytm",
+    icon: <Smartphone size={22} />,
+  },
+  {
+    name: "Card",
+    title: "Card",
+    description: "Credit or Debit Card",
+    icon: <CreditCard size={22} />,
+  },
+  {
+    name: "Cash",
+    title: "Cash at Counter",
+    description: "Pay at the cafe counter",
+    icon: <Banknote size={22} />,
+  },
+];
 
 export default function Cart({
   cartItems,
@@ -23,16 +50,18 @@ export default function Cart({
   onRemove,
   onClear,
 }) {
+  const [step, setStep] = useState("cart");
+
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
   const [orderType, setOrderType] = useState("Takeaway");
   const [tableNumber, setTableNumber] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("UPI");
+  const [touched, setTouched] = useState({});
   const [orderDetails, setOrderDetails] = useState(null);
 
   const totalPrice = cartItems.reduce(
-    (total, item) =>
-      total + item.totalPrice * item.quantity,
+    (total, item) => total + item.totalPrice * item.quantity,
     0
   );
 
@@ -41,12 +70,50 @@ export default function Cart({
     0
   );
 
+  /* ---------- live validation ---------- */
+
+  const errors = {
+    name:
+      customerName.trim().length < 2
+        ? "Please enter your name."
+        : "",
+    phone: !/^\d{10}$/.test(phone)
+      ? "Enter a valid 10-digit phone number."
+      : "",
+    table:
+      orderType === "Dine-in" && !tableNumber.trim()
+        ? "Please enter your table number."
+        : "",
+  };
+
+  const detailsValid = !errors.name && !errors.phone && !errors.table;
+
+  const touch = (field) =>
+    setTouched((previous) => ({ ...previous, [field]: true }));
+
+  const showError = (field) => touched[field] && errors[field];
+
+  /* ---------- navigation ---------- */
+
+  const goToDetails = () => {
+    if (cartItems.length > 0) setStep("details");
+  };
+
+  const goToPay = () => {
+    if (!detailsValid) {
+      setTouched({ name: true, phone: true, table: true });
+      return;
+    }
+
+    setStep("pay");
+  };
+
   const handlePlaceOrder = (e) => {
     e.preventDefault();
 
     const order = {
       orderId: "LX" + Date.now().toString().slice(-6),
-      customerName,
+      customerName: customerName.trim(),
       phone,
       orderType,
       tableNumber: orderType === "Dine-in" ? tableNumber : "",
@@ -60,23 +127,22 @@ export default function Cart({
     onClear();
   };
 
-  const paymentMethods = [
-    {
-      name: "UPI",
-      description: "Google Pay, PhonePe, Paytm",
-      icon: <Smartphone size={22} />,
-    },
-    {
-      name: "Card",
-      description: "Credit or Debit Card",
-      icon: <CreditCard size={22} />,
-    },
-    {
-      name: "Cash",
-      description: "Pay at the cafe counter",
-      icon: <Banknote size={22} />,
-    },
-  ];
+  /* ---------- close with Escape, lock page scroll ---------- */
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onClose]);
 
   const getCustomizationDetails = (item) => {
     const details = [];
@@ -94,416 +160,494 @@ export default function Cart({
     return details;
   };
 
+  const currentStepIndex = STEPS.findIndex((s) => s.key === step);
+
+  /* ---------- pieces ---------- */
+
+  const stepper = (
+    <ol className="cd-stepper" aria-label="Checkout progress">
+      {STEPS.map((s, index) => {
+        const done = index < currentStepIndex;
+        const active = index === currentStepIndex;
+
+        return (
+          <li
+            key={s.key}
+            className={`cd-step ${active ? "active" : ""} ${
+              done ? "done" : ""
+            }`}
+            aria-current={active ? "step" : undefined}
+          >
+            <span className="cd-step-dot">
+              {done ? <Check size={13} /> : index + 1}
+            </span>
+            <span className="cd-step-label">{s.label}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+
+  const renderSummary = () => (
+    <div className="cd-summary">
+      <div className="cd-summary-row">
+        <span>Items ({totalQuantity})</span>
+        <span>₹{totalPrice}</span>
+      </div>
+
+      <div className="cd-summary-row">
+        <span>Delivery / Service Fee</span>
+        <span className="cd-free">Free</span>
+      </div>
+    </div>
+  );
+
   return (
-    <div className="cart-overlay">
-      <div
-        className="cart-modal"
+    <div className="cd-overlay" onClick={onClose}>
+      <aside
+        className="cd-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Your order"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          className="cart-close-button"
-          onClick={onClose}
-          aria-label="Close cart"
-        >
-          <X size={21} />
-        </button>
-
+        {/* ORDER SUCCESS */}
         {orderDetails ? (
-          /* ORDER SUCCESS */
-          <div className="cart-success">
-            <div className="cart-success-icon">
-              <Check size={34} />
-            </div>
-
-            <span className="cart-eyebrow">LUX CAFE</span>
-
-            <h2>Order Placed Successfully!</h2>
-
-            <p>
-              Thank you, {orderDetails.customerName}!
-              Your order has been received.
-            </p>
-
-            <div className="cart-confirmation">
-              <div>
-                <span>Order ID</span>
-                <strong>{orderDetails.orderId}</strong>
-              </div>
-
-              <div>
-                <span>Order Type</span>
-                <strong>{orderDetails.orderType}</strong>
-              </div>
-
-              <div>
-                <span>Payment Method</span>
-                <strong>{orderDetails.paymentMethod}</strong>
-              </div>
-
-              <div>
-                <span>Total Amount</span>
-                <strong>₹{orderDetails.total}</strong>
-              </div>
-
-              <div>
-                <span>Date</span>
-                <strong>{orderDetails.date}</strong>
-              </div>
-            </div>
-
-            <div className="cart-pending-status">
-              Order Status: Pending
-            </div>
-
-            <button
-              className="cart-continue-button"
-              onClick={onClose}
-            >
-              Continue Shopping <ArrowRight size={17} />
-            </button>
-          </div>
-        ) : (
           <>
-            {/* CART HEADER */}
-
-            <div className="cart-header">
+            <div className="cd-header">
               <div>
-                <span className="cart-eyebrow">
-                  LUX CAFE · YOUR SELECTION
-                </span>
-
-                <h2>Your Order</h2>
-
-                <p>
-                  Review your delicious choices before checkout.
-                </p>
+                <span className="cd-eyebrow">LUX CAFE</span>
+                <h2>Order Confirmed</h2>
               </div>
 
-              <div className="cart-header-count">
-                <ShoppingBag size={18} />
-                <span>{totalQuantity} Items</span>
-              </div>
+              <button
+                className="cd-close"
+                onClick={onClose}
+                aria-label="Close"
+              >
+                <X size={20} />
+              </button>
             </div>
 
-            {cartItems.length === 0 ? (
-              /* EMPTY CART */
-
-              <div className="cart-empty">
-                <div className="cart-empty-icon">
-                  <ShoppingBag size={38} />
+            <div className="cd-body">
+              <div className="cd-success">
+                <div className="cd-success-icon">
+                  <Check size={34} />
                 </div>
 
-                <h3>Your cart is empty</h3>
+                <h3>Thank you, {orderDetails.customerName}!</h3>
 
-                <p>
-                  Looks like you haven't added anything delicious yet.
-                </p>
+                <p>Your order has been received.</p>
 
-                <button onClick={onClose}>
-                  Explore Menu <ArrowRight size={17} />
+                <div className="cd-confirmation">
+                  <div>
+                    <span>Order ID</span>
+                    <strong>{orderDetails.orderId}</strong>
+                  </div>
+
+                  <div>
+                    <span>Order Type</span>
+                    <strong>
+                      {orderDetails.orderType}
+                      {orderDetails.tableNumber &&
+                        ` · Table ${orderDetails.tableNumber}`}
+                    </strong>
+                  </div>
+
+                  <div>
+                    <span>Payment Method</span>
+                    <strong>{orderDetails.paymentMethod}</strong>
+                  </div>
+
+                  <div>
+                    <span>Total Amount</span>
+                    <strong>₹{orderDetails.total}</strong>
+                  </div>
+
+                  <div>
+                    <span>Date</span>
+                    <strong>{orderDetails.date}</strong>
+                  </div>
+                </div>
+
+                <div className="cd-status">Order Status: Pending</div>
+              </div>
+            </div>
+
+            <div className="cd-footer">
+              <button className="cd-primary" onClick={onClose}>
+                Continue Shopping <ArrowRight size={17} />
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            {/* HEADER */}
+            <div className="cd-header">
+              <div>
+                <span className="cd-eyebrow">
+                  LUX CAFE · YOUR SELECTION
+                </span>
+                <h2>Your Order</h2>
+              </div>
+
+              <div className="cd-header-right">
+                <span className="cd-count">
+                  <ShoppingBag size={16} />
+                  {totalQuantity}
+                </span>
+
+                <button
+                  className="cd-close"
+                  onClick={onClose}
+                  aria-label="Close cart"
+                >
+                  <X size={20} />
                 </button>
+              </div>
+            </div>
+
+            {cartItems.length > 0 && stepper}
+
+            {/* EMPTY CART */}
+            {cartItems.length === 0 ? (
+              <div className="cd-body">
+                <div className="cd-empty">
+                  <div className="cd-empty-icon">
+                    <ShoppingBag size={38} />
+                  </div>
+
+                  <h3>Your cart is empty</h3>
+
+                  <p>
+                    Looks like you haven't added anything delicious yet.
+                  </p>
+
+                  <button className="cd-primary" onClick={onClose}>
+                    Explore Menu <ArrowRight size={17} />
+                  </button>
+                </div>
               </div>
             ) : (
               <>
-                {/* CART ITEM LIST */}
+                {/* STEP 1 - CART */}
+                {step === "cart" && (
+                  <>
+                    <div className="cd-body">
+                      <div className="cd-section-heading">
+                        <h3>Order Items</h3>
 
-                <div className="cart-section-heading">
-                  <h3>Order Items</h3>
+                        <button
+                          className="cd-clear"
+                          onClick={onClear}
+                        >
+                          <Trash2 size={14} />
+                          Clear All
+                        </button>
+                      </div>
 
-                  <button
-                    className="cart-clear-button"
-                    onClick={onClear}
-                  >
-                    <Trash2 size={14} />
-                    Clear All
-                  </button>
-                </div>
+                      <div className="cd-items">
+                        {cartItems.map((item) => {
+                          const customization =
+                            getCustomizationDetails(item);
 
-                <div className="cart-items">
-                  {cartItems.map((item) => {
-                    const customization =
-                      getCustomizationDetails(item);
+                          return (
+                            <div className="cd-item" key={item.cartId}>
+                              <div className="cd-item-image">
+                                <img src={item.image} alt={item.name} />
+                              </div>
 
-                    return (
-                      <div
-                        className="cart-item"
-                        key={item.cartId}
-                      >
-                        {/* FOOD IMAGE */}
+                              <div className="cd-item-info">
+                                <div className="cd-item-title-row">
+                                  <h4>{item.name}</h4>
 
-                        <div className="cart-item-image">
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                          />
-                        </div>
+                                  <span
+                                    className={`cd-type ${
+                                      item.type === "Veg"
+                                        ? "veg"
+                                        : "nonveg"
+                                    }`}
+                                    title={item.type}
+                                  />
+                                </div>
 
-                        {/* FOOD DETAILS */}
+                                <div className="cd-item-custom">
+                                  {customization.length > 0
+                                    ? customization.join(" · ")
+                                    : "Standard preparation"}
+                                </div>
 
-                        <div className="cart-item-info">
-                          <div className="cart-item-title-row">
-                            <h4>{item.name}</h4>
+                                <div className="cd-item-bottom">
+                                  <div className="cd-qty">
+                                    <button
+                                      onClick={() =>
+                                        onDecrease(item.cartId)
+                                      }
+                                      aria-label={`Decrease ${item.name}`}
+                                    >
+                                      <Minus size={14} />
+                                    </button>
 
-                            <span
-                              className={`cart-food-type ${
-                                item.type === "Veg"
-                                  ? "cart-veg"
-                                  : "cart-nonveg"
+                                    <span>{item.quantity}</span>
+
+                                    <button
+                                      onClick={() =>
+                                        onIncrease(item.cartId)
+                                      }
+                                      aria-label={`Increase ${item.name}`}
+                                    >
+                                      <Plus size={14} />
+                                    </button>
+                                  </div>
+
+                                  <button
+                                    className="cd-remove"
+                                    onClick={() =>
+                                      onRemove(item.cartId)
+                                    }
+                                    aria-label={`Remove ${item.name}`}
+                                  >
+                                    <Trash2 size={14} />
+                                    Remove
+                                  </button>
+                                </div>
+                              </div>
+
+                              <div className="cd-item-price">
+                                <strong>
+                                  ₹{item.totalPrice * item.quantity}
+                                </strong>
+                                <span>₹{item.totalPrice} each</span>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {renderSummary()}
+                    </div>
+
+                    <div className="cd-footer">
+                      <div className="cd-total">
+                        <span>Total</span>
+                        <strong>₹{totalPrice}</strong>
+                      </div>
+
+                      <button className="cd-primary" onClick={goToDetails}>
+                        Continue to Details <ArrowRight size={17} />
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {/* STEP 2 - DETAILS */}
+                {step === "details" && (
+                  <>
+                    <div className="cd-body">
+                      <div className="cd-form-heading">
+                        <span className="cd-eyebrow">ALMOST THERE</span>
+                        <h3>Your Details</h3>
+                      </div>
+
+                      <div className="cd-field">
+                        <label htmlFor="cd-name">Customer Name</label>
+
+                        <input
+                          id="cd-name"
+                          type="text"
+                          placeholder="Enter your name"
+                          value={customerName}
+                          className={showError("name") ? "invalid" : ""}
+                          onChange={(e) =>
+                            setCustomerName(e.target.value)
+                          }
+                          onBlur={() => touch("name")}
+                          autoComplete="name"
+                        />
+
+                        {showError("name") && (
+                          <small className="cd-error">{errors.name}</small>
+                        )}
+                      </div>
+
+                      <div className="cd-field">
+                        <label htmlFor="cd-phone">Phone Number</label>
+
+                        <input
+                          id="cd-phone"
+                          type="tel"
+                          inputMode="numeric"
+                          placeholder="10-digit phone number"
+                          maxLength="10"
+                          value={phone}
+                          className={showError("phone") ? "invalid" : ""}
+                          onChange={(e) =>
+                            setPhone(e.target.value.replace(/\D/g, ""))
+                          }
+                          onBlur={() => touch("phone")}
+                          autoComplete="tel"
+                        />
+
+                        {showError("phone") && (
+                          <small className="cd-error">{errors.phone}</small>
+                        )}
+                      </div>
+
+                      <div className="cd-field">
+                        <span className="cd-label">Order Type</span>
+
+                        <div className="cd-chips">
+                          {["Takeaway", "Dine-in"].map((type) => (
+                            <button
+                              type="button"
+                              key={type}
+                              className={`cd-chip ${
+                                orderType === type ? "selected" : ""
                               }`}
-                              title={item.type}
+                              aria-pressed={orderType === type}
+                              onClick={() => setOrderType(type)}
                             >
-                              <span />
-                              {item.type}
-                            </span>
-                          </div>
-
-                          <div className="cart-customization-details">
-                            {customization.length > 0
-                              ? customization.join(" · ")
-                              : "Standard preparation"}
-                          </div>
-
-                          <span className="cart-unit-price">
-                            ₹{item.totalPrice} / item
-                          </span>
-
-                          {/* QUANTITY */}
-
-                          <div className="cart-quantity-control">
-                            <button
-                              onClick={() =>
-                                onDecrease(item.cartId)
-                              }
-                              aria-label={`Decrease ${item.name}`}
-                            >
-                              <Minus size={14} />
+                              {type}
                             </button>
-
-                            <span>{item.quantity}</span>
-
-                            <button
-                              onClick={() =>
-                                onIncrease(item.cartId)
-                              }
-                              aria-label={`Increase ${item.name}`}
-                            >
-                              <Plus size={14} />
-                            </button>
-                          </div>
-                        </div>
-
-                        {/* SUBTOTAL */}
-
-                        <div className="cart-item-right">
-                          <span className="cart-subtotal-label">
-                            Subtotal
-                          </span>
-
-                          <strong>
-                            ₹{item.totalPrice * item.quantity}
-                          </strong>
-
-                          <button
-                            className="cart-remove-button"
-                            onClick={() =>
-                              onRemove(item.cartId)
-                            }
-                            aria-label={`Remove ${item.name}`}
-                          >
-                            <Trash2 size={15} />
-                            Remove
-                          </button>
+                          ))}
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
 
-                {/* ORDER SUMMARY */}
+                      {orderType === "Dine-in" && (
+                        <div className="cd-field">
+                          <label htmlFor="cd-table">Table Number</label>
 
-                <div className="cart-summary">
-                  <h3>Order Summary</h3>
-
-                  <div className="cart-summary-row">
-                    <span>Items ({totalQuantity})</span>
-                    <span>₹{totalPrice}</span>
-                  </div>
-
-                  <div className="cart-summary-row">
-                    <span>Delivery / Service Fee</span>
-                    <span className="cart-free">Free</span>
-                  </div>
-
-                  <div className="cart-summary-divider" />
-
-                  <div className="cart-summary-total">
-                    <span>Grand Total</span>
-                    <strong>₹{totalPrice}</strong>
-                  </div>
-                </div>
-
-                {/* CHECKOUT FORM */}
-
-                <form
-                  className="cart-checkout-form"
-                  onSubmit={handlePlaceOrder}
-                >
-                  <div className="cart-form-heading">
-                    <span className="cart-eyebrow">
-                      ALMOST THERE
-                    </span>
-
-                    <h3>Checkout Details</h3>
-                  </div>
-
-                  <div className="cart-form-grid">
-                    <div className="cart-form-field">
-                      <label htmlFor="cart-customer-name">
-                        Customer Name
-                      </label>
-
-                      <input
-                        id="cart-customer-name"
-                        type="text"
-                        placeholder="Enter your name"
-                        value={customerName}
-                        onChange={(e) =>
-                          setCustomerName(e.target.value)
-                        }
-                        required
-                      />
-                    </div>
-
-                    <div className="cart-form-field">
-                      <label htmlFor="cart-phone">
-                        Phone Number
-                      </label>
-
-                      <input
-                        id="cart-phone"
-                        type="tel"
-                        placeholder="10-digit phone number"
-                        pattern="[0-9]{10}"
-                        maxLength="10"
-                        value={phone}
-                        onChange={(e) =>
-                          setPhone(e.target.value)
-                        }
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="cart-form-field">
-                    <label htmlFor="cart-order-type">
-                      Order Type
-                    </label>
-
-                    <select
-                      id="cart-order-type"
-                      value={orderType}
-                      onChange={(e) =>
-                        setOrderType(e.target.value)
-                      }
-                    >
-                      <option value="Takeaway">Takeaway</option>
-                      <option value="Dine-in">Dine-in</option>
-                    </select>
-                  </div>
-
-                  {orderType === "Dine-in" && (
-                    <div className="cart-form-field">
-                      <label htmlFor="cart-table-number">
-                        Table Number
-                      </label>
-
-                      <input
-                        id="cart-table-number"
-                        type="text"
-                        placeholder="Enter table number"
-                        value={tableNumber}
-                        onChange={(e) =>
-                          setTableNumber(e.target.value)
-                        }
-                        required
-                      />
-                    </div>
-                  )}
-
-                  {/* PAYMENT */}
-
-                  <div className="cart-payment-section">
-                    <h3>Select Payment Method</h3>
-
-                    <div className="cart-payment-options">
-                      {paymentMethods.map((method) => (
-                        <label
-                          className={`cart-payment-option ${
-                            paymentMethod === method.name
-                              ? "selected"
-                              : ""
-                          }`}
-                          key={method.name}
-                        >
                           <input
-                            type="radio"
-                            name="cart-payment"
-                            value={method.name}
-                            checked={
-                              paymentMethod === method.name
-                            }
+                            id="cd-table"
+                            type="text"
+                            placeholder="Enter table number"
+                            value={tableNumber}
+                            className={showError("table") ? "invalid" : ""}
                             onChange={(e) =>
-                              setPaymentMethod(e.target.value)
+                              setTableNumber(e.target.value)
                             }
+                            onBlur={() => touch("table")}
                           />
 
-                          <span className="cart-payment-icon">
-                            {method.icon}
-                          </span>
-
-                          <span className="cart-payment-info">
-                            <strong>
-                              {method.name === "Cash"
-                                ? "Cash at Counter"
-                                : method.name}
-                            </strong>
-
-                            <small>
-                              {method.description}
+                          {showError("table") && (
+                            <small className="cd-error">
+                              {errors.table}
                             </small>
-                          </span>
-
-                          <span className="cart-payment-check">
-                            {paymentMethod === method.name && (
-                              <Check size={16} />
-                            )}
-                          </span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* FINAL CHECKOUT */}
-
-                  <div className="cart-final-total">
-                    <div>
-                      <span>Amount to Pay</span>
-                      <strong>₹{totalPrice}</strong>
+                          )}
+                        </div>
+                      )}
                     </div>
 
-                    <button
-                      type="submit"
-                      className="cart-place-order-button"
-                    >
-                      Place Order <ArrowRight size={18} />
-                    </button>
-                  </div>
-                </form>
+                    <div className="cd-footer">
+                      <button
+                        className="cd-secondary"
+                        onClick={() => setStep("cart")}
+                      >
+                        <ArrowLeft size={17} /> Back
+                      </button>
+
+                      <button className="cd-primary" onClick={goToPay}>
+                        Continue to Payment <ArrowRight size={17} />
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {/* STEP 3 - PAYMENT */}
+                {step === "pay" && (
+                  <form
+                    className="cd-pay-form"
+                    onSubmit={handlePlaceOrder}
+                  >
+                    <div className="cd-body">
+                      <div className="cd-form-heading">
+                        <span className="cd-eyebrow">LAST STEP</span>
+                        <h3>Select Payment Method</h3>
+                      </div>
+
+                      <div className="cd-payment-options">
+                        {PAYMENT_METHODS.map((method) => (
+                          <label
+                            className={`cd-payment-option ${
+                              paymentMethod === method.name
+                                ? "selected"
+                                : ""
+                            }`}
+                            key={method.name}
+                          >
+                            <input
+                              type="radio"
+                              name="cd-payment"
+                              value={method.name}
+                              checked={paymentMethod === method.name}
+                              onChange={(e) =>
+                                setPaymentMethod(e.target.value)
+                              }
+                            />
+
+                            <span className="cd-payment-icon">
+                              {method.icon}
+                            </span>
+
+                            <span className="cd-payment-info">
+                              <strong>{method.title}</strong>
+                              <small>{method.description}</small>
+                            </span>
+
+                            <span className="cd-payment-check">
+                              {paymentMethod === method.name && (
+                                <Check size={15} />
+                              )}
+                            </span>
+                          </label>
+                        ))}
+                      </div>
+
+                      <div className="cd-review">
+                        <div>
+                          <span>Name</span>
+                          <strong>{customerName.trim()}</strong>
+                        </div>
+
+                        <div>
+                          <span>Phone</span>
+                          <strong>{phone}</strong>
+                        </div>
+
+                        <div>
+                          <span>Order Type</span>
+                          <strong>
+                            {orderType}
+                            {orderType === "Dine-in" &&
+                              ` · Table ${tableNumber}`}
+                          </strong>
+                        </div>
+                      </div>
+
+                      {renderSummary()}
+                    </div>
+
+                    <div className="cd-footer">
+                      <button
+                        type="button"
+                        className="cd-secondary"
+                        onClick={() => setStep("details")}
+                      >
+                        <ArrowLeft size={17} /> Back
+                      </button>
+
+                      <button type="submit" className="cd-primary">
+                        Place Order · ₹{totalPrice}
+                        <ArrowRight size={17} />
+                      </button>
+                    </div>
+                  </form>
+                )}
               </>
             )}
           </>
         )}
-      </div>
+      </aside>
     </div>
   );
 }

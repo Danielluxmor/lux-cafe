@@ -1,4 +1,4 @@
-import "./AdminLogin.css";
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -13,12 +13,14 @@ import {
   ChartNoAxesCombined,
 } from "lucide-react";
 
-import authService from "../../services/authService";
+import useAuth from "../../hooks/useAuth";
+import "./AdminLogin.css";
 
 export default function AdminLogin() {
+  const { login, logout } = useAuth();
   const navigate = useNavigate();
 
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
@@ -31,20 +33,24 @@ export default function AdminLogin() {
     setLoading(true);
 
     try {
-      await authService.login(username, password, "ADMIN");
+      const data = await login(email.trim(), password);
 
-      // Login successful
+      if (data.role?.toUpperCase() !== "ADMIN") {
+        logout();
+        setError(
+          "You are not authorized to access the Admin Portal."
+        );
+        return;
+      }
+
       navigate("/admin/dashboard", { replace: true });
-
     } catch (err) {
-      const message =
+      setError(
         err.response?.data?.message ||
         err.response?.data?.error ||
         err.message ||
-        "Login failed. Please check your credentials.";
-
-      setError(message);
-
+        "Login failed. Please check your email and password."
+      );
     } finally {
       setLoading(false);
     }
@@ -57,7 +63,6 @@ export default function AdminLogin() {
         {/* LEFT SIDE */}
         <section className="admin-visual-panel">
 
-          {/* BRAND LOGO */}
           <div className="admin-brand">
             <div className="admin-brand-icon">
               <Coffee size={27} />
@@ -138,7 +143,7 @@ export default function AdminLogin() {
 
             {/* EMAIL */}
             <div className="admin-floating-field">
-              <label htmlFor="admin-username">
+              <label htmlFor="admin-email">
                 Email Address
               </label>
 
@@ -146,11 +151,11 @@ export default function AdminLogin() {
                 <User size={19} />
 
                 <input
-                  id="admin-username"
+                  id="admin-email"
                   type="email"
                   placeholder=" "
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   autoComplete="username"
                   required
                 />

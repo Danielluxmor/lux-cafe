@@ -74,3 +74,48 @@ footer {
 #contact {
   margin-bottom: 0 !important;
 }
+
+/* ==========================================
+   NO WHITE GAP ABOVE THE FLOATING NAVBAR
+   Menu / About / Contact start at the very top
+   (behind the navbar) like the Home page does.
+========================================== */
+
+:root {
+  --header-offset: 106px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-offset: 86px;
+  }
+}
+
+.menu-page,
+.about-page,
+.contact-page {
+  margin-top: calc(-1 * var(--header-offset));
+}
+
+/* spacer keeps the content where it was, only the background moves up */
+.menu-page::before,
+.contact-page::before {
+  content: "";
+  display: block;
+  height: var(--header-offset);
+}
+
+.about-hero {
+  min-height: calc(380px + var(--header-offset));
+}
+
+.about-hero::before {
+  content: "";
+  flex: 0 0 var(--header-offset);
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    min-height: calc(300px + var(--header-offset));
+  }
+}

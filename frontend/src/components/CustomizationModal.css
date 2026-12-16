@@ -1,9 +1,9 @@
-
 /* =====================================
-   CUSTOMIZATION MODAL OVERLAY
+   CUSTOMIZATION POPUP (desktop: centered
+   two-column card, mobile: bottom sheet)
 ===================================== */
 
-.modal-overlay {
+.cz-overlay {
   position: fixed;
   inset: 0;
   z-index: 2000;
@@ -13,27 +13,28 @@
   padding: 20px;
   background: rgba(25, 17, 12, 0.65);
   backdrop-filter: blur(6px);
-  overflow-y: auto;
+  animation: czFade 0.25s ease;
 }
 
-/* =====================================
-   MODAL CONTAINER
-===================================== */
-
-.customization-modal {
+.cz-modal {
   position: relative;
+  display: flex;
   width: 100%;
-  max-width: 540px;
-  max-height: 90vh;
-  overflow-y: auto;
-  background: #fffaf4;
+  max-width: 860px;
+  height: min(560px, 90vh);
+  overflow: hidden;
   border-radius: 22px;
-  padding: 30px;
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
-  animation: customizationEnter 0.3s ease;
+  background: #fffaf4;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+  animation: czPop 0.3s ease;
 }
 
-@keyframes customizationEnter {
+@keyframes czFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes czPop {
   from {
     opacity: 0;
     transform: translateY(20px) scale(0.97);
@@ -44,292 +45,304 @@
   }
 }
 
-/* =====================================
-   CLOSE BUTTON
-===================================== */
+@keyframes czSheet {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
 
-.close-button {
+/* ---------- close button ---------- */
+
+.cz-close {
   position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 36px;
-  height: 36px;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
   border: none;
   border-radius: 50%;
-  background: #f1e7dc;
+  background: rgba(255, 250, 244, 0.95);
   color: #422719;
-  font-size: 17px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
   cursor: pointer;
   transition: 0.25s ease;
 }
 
-.close-button:hover {
+.cz-close:hover {
   background: #422719;
   color: #fff;
-  transform: rotate(90deg);
 }
 
-/* =====================================
-   HEADER
-===================================== */
+/* ---------- left: image ---------- */
 
-.customization-header {
-  padding-right: 30px;
-  margin-bottom: 22px;
+.cz-media {
+  position: relative;
+  flex: 0 0 40%;
+  background: #e9dccd;
 }
 
-.customization-eyebrow {
+.cz-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cz-type {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.cz-type i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cz-type.veg {
+  color: #16803d;
+}
+
+.cz-type.nonveg {
+  color: #c62828;
+}
+
+/* ---------- right: options ---------- */
+
+.cz-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+/* only this area scrolls, with a thin soft scrollbar */
+.cz-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 26px 28px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #e2d3c2 transparent;
+}
+
+.cz-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.cz-scroll::-webkit-scrollbar-thumb {
+  background: #e2d3c2;
+  border-radius: 10px;
+}
+
+.cz-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cz-eyebrow {
   color: #b17a42;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
-.customization-header h2 {
+.cz-scroll h2 {
+  margin: 8px 40px 8px 0;
   color: #422719;
-  font-size: 27px;
-  margin: 8px 0;
   font-family: Georgia, serif;
+  font-size: 27px;
 }
 
-.customization-header p {
+.cz-description {
+  margin: 0 0 8px;
   color: #8a7b70;
   font-size: 13px;
-  margin: 0;
   line-height: 1.6;
 }
 
-/* =====================================
-   PRODUCT DETAILS
-===================================== */
-
-.customization-product {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px;
-  background: #f5eee5;
-  border-radius: 15px;
-  margin-bottom: 24px;
-}
-
-.customization-product img {
-  width: 90px;
-  height: 90px;
-  object-fit: cover;
-  border-radius: 12px;
-}
-
-.customization-product h3 {
-  color: #422719;
-  font-size: 17px;
-  margin: 0 0 6px;
-}
-
-.customization-product p {
-  color: #817064;
-  font-size: 12px;
-  line-height: 1.5;
-  margin: 0 0 8px;
-}
-
-.customization-base-price {
+.cz-base-price {
   color: #a36d35;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
-/* =====================================
-   CUSTOMIZATION SECTIONS
-===================================== */
-
-.customization-options {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
+.cz-section {
+  margin-top: 20px;
 }
 
-.customization-section {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.section-heading {
+.cz-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 10px;
 }
 
-.section-heading h4 {
+.cz-heading h4 {
+  margin: 0;
   color: #422719;
   font-size: 14px;
   font-weight: 700;
-  margin: 0;
 }
 
-.section-heading span {
+.cz-heading span {
   color: #a17d5c;
   font-size: 11px;
 }
 
-/* =====================================
-   SIZE OPTIONS
-===================================== */
-
-.size-options {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+.cz-heading span.required {
+  color: #b3261e;
+  font-weight: 600;
 }
 
-.size-option {
+/* option chips - selected state is clear */
+
+.cz-chips {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cz-chip {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 14px 8px;
-  border: 1px solid #e5d7c8;
-  border-radius: 12px;
+  gap: 5px;
+  padding: 10px 15px;
+  border: 1px solid #dccab6;
+  border-radius: 24px;
   background: #fff;
   color: #422719;
-  cursor: pointer;
-  transition: 0.25s ease;
-}
-
-.size-option strong {
   font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
 }
 
-.size-option span {
-  color: #9a806b;
+.cz-chip span {
+  color: #a36d35;
   font-size: 11px;
+  font-weight: 700;
 }
 
-.size-option:hover {
-  border-color: #a36d35;
+.cz-chip:hover {
+  border-color: #8b4513;
 }
 
-.size-option.selected {
-  border: 1.5px solid #a36d35;
-  background: #f5eadb;
-  box-shadow: 0 3px 12px rgba(163, 109, 53, 0.12);
+.cz-chip.selected {
+  border-color: #8b4513;
+  background: #8b4513;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.25);
 }
 
-/* =====================================
-   SELECT INPUTS
-===================================== */
-
-.customization-select-wrap select {
-  width: 100%;
-  padding: 13px 14px;
-  border: 1px solid #e5d7c8;
-  border-radius: 10px;
-  background: #fff;
-  color: #49301f;
-  font-size: 13px;
-  outline: none;
-  cursor: pointer;
-  transition: 0.25s ease;
+.cz-chip.selected span {
+  color: #f3d9bd;
 }
 
-.customization-select-wrap select:focus {
-  border-color: #a36d35;
-  box-shadow: 0 0 0 3px rgba(163, 109, 53, 0.1);
-}
-
-/* =====================================
-   ERROR MESSAGE
-===================================== */
-
-.customization-error {
+.cz-error {
+  margin: 10px 0 0;
   color: #c62828;
   font-size: 12px;
-  margin: 0;
+  font-weight: 600;
 }
 
-/* =====================================
-   FOOTER
-===================================== */
+/* ---------- fixed footer ---------- */
 
-.customization-footer {
+.cz-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid #e9ded2;
+  gap: 14px;
+  padding: 16px 28px;
+  border-top: 1px solid #eadfd2;
+  background: #fffaf4;
 }
 
-.customization-total {
+.cz-total {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
-.customization-total span {
+.cz-total span {
   color: #8a7b70;
   font-size: 12px;
 }
 
-.customization-total strong {
+.cz-total strong {
   color: #422719;
-  font-size: 23px;
+  font-size: 25px;
 }
 
-.customization-add-button {
-  padding: 14px 22px;
+.cz-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #422719;
   color: #fff;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
   transition: 0.25s ease;
 }
 
-.customization-add-button span {
-  margin-left: 8px;
-}
-
-.customization-add-button:hover {
-  background: #a36d35;
+.cz-add:hover {
+  background: #8b4513;
   transform: translateY(-2px);
 }
 
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
+/* ---------- tablet / mobile ---------- */
 
-@media (max-width: 600px) {
-  .modal-overlay {
-    padding: 10px;
-    align-items: center;
+@media (max-width: 720px) {
+  .cz-overlay {
+    align-items: flex-end;
+    padding: 0;
   }
 
-  .customization-modal {
-    padding: 23px 18px;
-    max-height: 94vh;
-    border-radius: 18px;
+  .cz-modal {
+    flex-direction: column;
+    max-width: 100%;
+    height: auto;
+    max-height: 92vh;
+    border-radius: 22px 22px 0 0;
+    animation: czSheet 0.3s ease;
   }
 
-  .customization-header h2 {
+  .cz-media {
+    flex: 0 0 150px;
+  }
+
+  .cz-scroll {
+    padding: 20px 20px 8px;
+  }
+
+  .cz-scroll h2 {
     font-size: 23px;
   }
 
-  .customization-product img {
-    width: 75px;
-    height: 75px;
+  .cz-footer {
+    padding: 14px 20px;
   }
+}
 
-  .customization-footer {
-    align-items: center;
-  }
-
-  .customization-add-button {
-    padding: 13px 15px;
-    font-size: 12px;
+@media (prefers-reduced-motion: reduce) {
+  .cz-overlay,
+  .cz-modal {
+    animation: none;
   }
 }
