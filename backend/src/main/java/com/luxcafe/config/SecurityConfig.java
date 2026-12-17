@@ -81,7 +81,6 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                 // PUBLIC APIs
-                // Login only is public
                 .requestMatchers(
                     "/api/auth/login",
                     "/api/customers/register",
@@ -117,6 +116,11 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/api/admin/**",
                     "/api/tables/**"
+                ).hasRole("ADMIN")
+
+                // ADMIN ONLY - PAYMENT MANAGEMENT
+                .requestMatchers(
+                    "/api/payments/**"
                 ).hasRole("ADMIN")
 
                 // KITCHEN ONLY

@@ -15,9 +15,7 @@ public class WaiterService {
 
     private final OrderItemRepository orderItemRepository;
 
-    public WaiterService(
-            OrderItemRepository orderItemRepository) {
-
+    public WaiterService(OrderItemRepository orderItemRepository) {
         this.orderItemRepository = orderItemRepository;
     }
 
@@ -47,7 +45,7 @@ public class WaiterService {
     public OrderItem markServed(Long itemId) {
 
         OrderItem item = orderItemRepository
-                .findKitchenItemById(itemId)
+                .findPaidKitchenItemById(itemId)
                 .orElseThrow(() ->
                         new ResourceNotFoundException(
                                 "Order item not found with ID: " + itemId

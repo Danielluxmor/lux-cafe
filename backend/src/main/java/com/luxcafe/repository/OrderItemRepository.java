@@ -35,7 +35,7 @@ public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
             List<OrderItemStatus> statuses
     );
 
-    // KITCHEN: FETCH ITEMS WITH FOOD, CATEGORY AND ORDER
+    // KITCHEN: FETCH ONLY SUCCESSFULLY PAID ORDER ITEMS
     @Query("""
         SELECT oi
         FROM OrderItem oi
@@ -44,13 +44,19 @@ public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
         JOIN FETCH oi.order o
         WHERE oi.itemStatus = :itemStatus
         AND o.orderStatus IN :orderStatuses
+        AND EXISTS (
+            SELECT p.id
+            FROM Payment p
+            WHERE p.order = o
+            AND UPPER(p.paymentStatus) = 'COMPLETED'
+        )
         """)
     List<OrderItem> findKitchenItemsWithFoodAndCategory(
             @Param("itemStatus") OrderItemStatus itemStatus,
             @Param("orderStatuses") List<String> orderStatuses
     );
 
-    // KITCHEN: FETCH SINGLE ITEM WITH FOOD, CATEGORY AND ORDER
+    // KITCHEN: FETCH SINGLE ITEM ONLY IF ORDER IS PAID
     @Query("""
         SELECT oi
         FROM OrderItem oi
@@ -58,12 +64,19 @@ public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
         JOIN FETCH fi.category c
         JOIN FETCH oi.order o
         WHERE oi.id = :itemId
+        AND o.orderStatus = 'PENDING'
+        AND EXISTS (
+            SELECT p.id
+            FROM Payment p
+            WHERE p.order = o
+            AND UPPER(p.paymentStatus) = 'COMPLETED'
+        )
         """)
-    Optional<OrderItem> findKitchenItemById(
+    Optional<OrderItem> findPaidKitchenItemById(
             @Param("itemId") Long itemId
     );
 
-    // WAITER: FETCH READY ITEMS WITH FOOD, CATEGORY AND ORDER
+    // WAITER: FETCH READY ITEMS ONLY FROM PAID ORDERS
     @Query("""
         SELECT oi
         FROM OrderItem oi
@@ -72,19 +85,32 @@ public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
         JOIN FETCH oi.order o
         WHERE oi.itemStatus = :itemStatus
         AND o.orderStatus IN :orderStatuses
+        AND EXISTS (
+            SELECT p.id
+            FROM Payment p
+            WHERE p.order = o
+            AND UPPER(p.paymentStatus) = 'COMPLETED'
+        )
         """)
     List<OrderItem> findWaiterReadyItemsWithFoodAndCategory(
             @Param("itemStatus") OrderItemStatus itemStatus,
             @Param("orderStatuses") List<String> orderStatuses
     );
 
-    // WAITER: FETCH SERVED ITEMS WITH FOOD AND CATEGORY
+    // WAITER: FETCH SERVED ITEMS ONLY FROM PAID ORDERS
     @Query("""
         SELECT oi
         FROM OrderItem oi
         JOIN FETCH oi.foodItem fi
         JOIN FETCH fi.category c
+        JOIN FETCH oi.order o
         WHERE oi.itemStatus = :itemStatus
+        AND EXISTS (
+            SELECT p.id
+            FROM Payment p
+            WHERE p.order = o
+            AND UPPER(p.paymentStatus) = 'COMPLETED'
+        )
         """)
     List<OrderItem> findWaiterServedItemsWithFoodAndCategory(
             @Param("itemStatus") OrderItemStatus itemStatus
