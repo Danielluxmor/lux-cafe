@@ -9,9 +9,20 @@ import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface FoodItemRepository extends JpaRepository<FoodItem, Long> {
+
+    // Find all food items with their categories
+    @Override
+    @EntityGraph(attributePaths = {"category"})
+    List<FoodItem> findAll();
+
+    // Find food item by ID with category
+    @Override
+    @EntityGraph(attributePaths = {"category"})
+    Optional<FoodItem> findById(Long id);
 
     // Find food items by category ID
     @EntityGraph(attributePaths = {"category"})

@@ -45,20 +45,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         final String authHeader =
                 request.getHeader("Authorization");
 
-        final String jwt;
-        final String userEmail;
-
-        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+        if (authHeader == null ||
+                !authHeader.startsWith("Bearer ")) {
 
             filterChain.doFilter(request, response);
             return;
         }
 
-        jwt = authHeader.substring(7);
+        String jwt = authHeader.substring(7);
 
         try {
 
-            userEmail = jwtService.extractUsername(jwt);
+            String userEmail =
+                    jwtService.extractUsername(jwt);
 
             if (userEmail != null &&
                     SecurityContextHolder.getContext()
@@ -68,6 +67,31 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         userDetailsService.loadUserByUsername(userEmail);
 
                 if (jwtService.isTokenValid(jwt, userDetails)) {
+
+                    // Check first-login password restriction.
+                    boolean mustChangePassword =
+                            jwtService.extractMustChangePassword(jwt);
+
+                    // Only password change is allowed for temporary-password users.
+                    boolean isPasswordChangeRequest =
+                            "POST".equalsIgnoreCase(request.getMethod())
+                            &&
+                            "/api/auth/change-password".equals(
+                                    request.getServletPath()
+                            );
+
+                    if (mustChangePassword &&
+                            !isPasswordChangeRequest) {
+
+                        SecurityContextHolder.clearContext();
+
+                        response.sendError(
+                                HttpServletResponse.SC_FORBIDDEN,
+                                "Please change your temporary password before accessing other resources."
+                        );
+
+                        return;
+                    }
 
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(

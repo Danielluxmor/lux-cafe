@@ -14,6 +14,8 @@ public class LoginResponse {
 
     private String role;
 
+    private boolean mustChangePassword;
+
     public LoginResponse() {
     }
 
@@ -22,7 +24,8 @@ public class LoginResponse {
             Long id,
             String fullName,
             String email,
-            String role) {
+            String role,
+            boolean mustChangePassword) {
 
         this.token = token;
         this.tokenType = "Bearer";
@@ -30,6 +33,7 @@ public class LoginResponse {
         this.fullName = fullName;
         this.email = email;
         this.role = role;
+        this.mustChangePassword = mustChangePassword;
     }
 
     public String getToken() {
@@ -78,5 +82,13 @@ public class LoginResponse {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public boolean isMustChangePassword() {
+        return mustChangePassword;
+    }
+
+    public void setMustChangePassword(boolean mustChangePassword) {
+        this.mustChangePassword = mustChangePassword;
     }
 }

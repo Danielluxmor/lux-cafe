@@ -11,7 +11,14 @@ public class CorsConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
 
         registry.addMapping("/api/**")
-                .allowedOrigins("http://localhost:5173")
+
+                // Allow frontend applications
+                .allowedOrigins(
+                        "http://localhost:5173",
+                        "http://localhost:5174"
+                )
+
+                // Allow HTTP methods
                 .allowedMethods(
                         "GET",
                         "POST",
@@ -20,6 +27,12 @@ public class CorsConfig implements WebMvcConfigurer {
                         "DELETE",
                         "OPTIONS"
                 )
-                .allowedHeaders("*");
+
+                // Allow request headers including JWT Authorization
+                .allowedHeaders("*")
+
+                .allowCredentials(false)
+
+                .maxAge(3600);
     }
 }

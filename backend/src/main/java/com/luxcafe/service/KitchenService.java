@@ -24,23 +24,23 @@ public class KitchenService {
         this.notificationService = notificationService;
     }
 
-    // GET PENDING ITEMS FROM ACTIVE ORDERS
+    // GET ONLY PAID PENDING ITEMS
     @Transactional(readOnly = true)
     public List<OrderItem> getPendingItems() {
 
         return orderItemRepository
-                .findByItemStatusAndOrder_OrderStatusIn(
+                .findKitchenItemsWithFoodAndCategory(
                         OrderItemStatus.PENDING,
                         List.of("PENDING")
                 );
     }
 
-    // GET PREPARING ITEMS FROM ACTIVE ORDERS
+    // GET ONLY PAID PREPARING ITEMS
     @Transactional(readOnly = true)
     public List<OrderItem> getPreparingItems() {
 
         return orderItemRepository
-                .findByItemStatusAndOrder_OrderStatusIn(
+                .findKitchenItemsWithFoodAndCategory(
                         OrderItemStatus.PREPARING,
                         List.of("PENDING")
                 );
@@ -50,15 +50,7 @@ public class KitchenService {
     @Transactional
     public OrderItem startPreparing(Long itemId) {
 
-        OrderItem item = getOrderItem(itemId);
-
-        if (!"PENDING".equalsIgnoreCase(
-                item.getOrder().getOrderStatus())) {
-
-            throw new IllegalArgumentException(
-                    "Only items from pending orders can be prepared"
-            );
-        }
+        OrderItem item = getPaidOrderItem(itemId);
 
         if (item.getItemStatus() != OrderItemStatus.PENDING) {
 
@@ -72,19 +64,11 @@ public class KitchenService {
         return orderItemRepository.save(item);
     }
 
-    // MARK FOOD ITEM AS READY AND NOTIFY WAITERS
+    // MARK FOOD ITEM AS READY
     @Transactional
     public OrderItem markReady(Long itemId) {
 
-        OrderItem item = getOrderItem(itemId);
-
-        if (!"PENDING".equalsIgnoreCase(
-                item.getOrder().getOrderStatus())) {
-
-            throw new IllegalArgumentException(
-                    "Only active orders can have items marked ready"
-            );
-        }
+        OrderItem item = getPaidOrderItem(itemId);
 
         if (item.getItemStatus() != OrderItemStatus.PREPARING) {
 
@@ -97,19 +81,20 @@ public class KitchenService {
 
         OrderItem savedItem = orderItemRepository.save(item);
 
-        // CREATE NOTIFICATIONS FOR ACTIVE WAITERS
+        // NOTIFY WAITER THAT FOOD IS READY
         notificationService.createFoodReadyNotifications(savedItem);
 
         return savedItem;
     }
 
-    // FIND ORDER ITEM BY ID
-    private OrderItem getOrderItem(Long itemId) {
+    // FETCH ONLY SUCCESSFULLY PAID ORDER ITEMS
+    private OrderItem getPaidOrderItem(Long itemId) {
 
-        return orderItemRepository.findById(itemId)
+        return orderItemRepository
+                .findPaidKitchenItemById(itemId)
                 .orElseThrow(() ->
                         new ResourceNotFoundException(
-                                "Order item not found with ID: " + itemId
+                                "Paid order item not found with ID: " + itemId
                         )
                 );
     }
