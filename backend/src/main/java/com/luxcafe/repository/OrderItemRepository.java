@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
@@ -34,13 +35,68 @@ public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
             List<OrderItemStatus> statuses
     );
 
-    // KITCHEN AND WAITER: FIND ITEMS BY ITEM STATUS AND ORDER STATUS
+    // KITCHEN: FETCH ITEMS WITH FOOD, CATEGORY AND ORDER
+    @Query("""
+        SELECT oi
+        FROM OrderItem oi
+        JOIN FETCH oi.foodItem fi
+        JOIN FETCH fi.category c
+        JOIN FETCH oi.order o
+        WHERE oi.itemStatus = :itemStatus
+        AND o.orderStatus IN :orderStatuses
+        """)
+    List<OrderItem> findKitchenItemsWithFoodAndCategory(
+            @Param("itemStatus") OrderItemStatus itemStatus,
+            @Param("orderStatuses") List<String> orderStatuses
+    );
+
+    // KITCHEN: FETCH SINGLE ITEM WITH FOOD, CATEGORY AND ORDER
+    @Query("""
+        SELECT oi
+        FROM OrderItem oi
+        JOIN FETCH oi.foodItem fi
+        JOIN FETCH fi.category c
+        JOIN FETCH oi.order o
+        WHERE oi.id = :itemId
+        """)
+    Optional<OrderItem> findKitchenItemById(
+            @Param("itemId") Long itemId
+    );
+
+    // WAITER: FETCH READY ITEMS WITH FOOD, CATEGORY AND ORDER
+    @Query("""
+        SELECT oi
+        FROM OrderItem oi
+        JOIN FETCH oi.foodItem fi
+        JOIN FETCH fi.category c
+        JOIN FETCH oi.order o
+        WHERE oi.itemStatus = :itemStatus
+        AND o.orderStatus IN :orderStatuses
+        """)
+    List<OrderItem> findWaiterReadyItemsWithFoodAndCategory(
+            @Param("itemStatus") OrderItemStatus itemStatus,
+            @Param("orderStatuses") List<String> orderStatuses
+    );
+
+    // WAITER: FETCH SERVED ITEMS WITH FOOD AND CATEGORY
+    @Query("""
+        SELECT oi
+        FROM OrderItem oi
+        JOIN FETCH oi.foodItem fi
+        JOIN FETCH fi.category c
+        WHERE oi.itemStatus = :itemStatus
+        """)
+    List<OrderItem> findWaiterServedItemsWithFoodAndCategory(
+            @Param("itemStatus") OrderItemStatus itemStatus
+    );
+
+    // EXISTING WAITER QUERY - PRESERVED
     List<OrderItem> findByItemStatusAndOrder_OrderStatusIn(
             OrderItemStatus itemStatus,
             List<String> orderStatuses
     );
 
-    // ADMIN DASHBOARD: COUNT DISTINCT ORDERS WITH SPECIFIC ITEM STATUS
+    // ADMIN DASHBOARD: COUNT DISTINCT ORDERS BY ITEM STATUS
     @Query("""
         SELECT COUNT(DISTINCT oi.order.id)
         FROM OrderItem oi

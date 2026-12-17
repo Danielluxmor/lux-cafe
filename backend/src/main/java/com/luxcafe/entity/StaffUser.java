@@ -10,6 +10,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -20,6 +22,9 @@ public class StaffUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(unique = true, nullable = false, updatable = false)
+    private String employeeId;
 
     @NotBlank(message = "Full name is required")
     @Column(nullable = false)
@@ -41,8 +46,23 @@ public class StaffUser {
     @Column(nullable = false, length = 20)
     private UserRole role;
 
+    @Column(length = 20)
+    private String phoneNumber;
+
+    @Column(length = 50)
+    private String department;
+
+    private LocalDate joiningDate;
+
+    @Column(precision = 10, scale = 2)
+    private BigDecimal monthlySalary;
+
     @Column(nullable = false)
     private boolean active = true;
+
+    // Forces newly created employees to change their temporary password.
+    @Column(nullable = false)
+    private boolean mustChangePassword = false;
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -61,6 +81,14 @@ public class StaffUser {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getEmployeeId() {
+        return employeeId;
+    }
+
+    public void setEmployeeId(String employeeId) {
+        this.employeeId = employeeId;
     }
 
     public String getFullName() {
@@ -95,12 +123,52 @@ public class StaffUser {
         this.role = role;
     }
 
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
+    }
+
+    public LocalDate getJoiningDate() {
+        return joiningDate;
+    }
+
+    public void setJoiningDate(LocalDate joiningDate) {
+        this.joiningDate = joiningDate;
+    }
+
+    public BigDecimal getMonthlySalary() {
+        return monthlySalary;
+    }
+
+    public void setMonthlySalary(BigDecimal monthlySalary) {
+        this.monthlySalary = monthlySalary;
+    }
+
     public boolean isActive() {
         return active;
     }
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    public boolean isMustChangePassword() {
+        return mustChangePassword;
+    }
+
+    public void setMustChangePassword(boolean mustChangePassword) {
+        this.mustChangePassword = mustChangePassword;
     }
 
     public LocalDateTime getCreatedAt() {

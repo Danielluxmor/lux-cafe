@@ -74,23 +74,32 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
+                // Allow Spring Boot error handling
+                .requestMatchers("/error").permitAll()
+
                 // Allow CORS preflight requests
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                 // PUBLIC APIs
+                // Login only is public
                 .requestMatchers(
-                    "/api/auth/**",
+                    "/api/auth/login",
                     "/api/customers/register",
                     "/ws",
                     "/ws/**"
                 ).permitAll()
 
+                // Password change requires authentication
+                .requestMatchers(
+                    "/api/auth/change-password"
+                ).authenticated()
+
                 // CUSTOMERS CAN VIEW AVAILABLE MENU
-.requestMatchers(
-    HttpMethod.GET,
-    "/api/food-items/available",
-    "/api/categories/active"
-).permitAll()
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/food-items/available",
+                    "/api/categories/active"
+                ).permitAll()
 
                 // CUSTOMERS CAN VIEW AVAILABLE TABLES
                 .requestMatchers(

@@ -28,10 +28,19 @@ public class JwtService {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
+    // Generate a normal JWT token.
     public String generateToken(UserDetails userDetails) {
+        return generateToken(userDetails, false);
+    }
+
+    // Generate JWT with first-login password-change status.
+    public String generateToken(
+            UserDetails userDetails,
+            boolean mustChangePassword) {
 
         return Jwts.builder()
                 .subject(userDetails.getUsername())
+                .claim("mustChangePassword", mustChangePassword)
                 .issuedAt(new Date())
                 .expiration(
                         new Date(System.currentTimeMillis() + jwtExpiration)
@@ -42,6 +51,16 @@ public class JwtService {
 
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
+    }
+
+    // Read first-login status from JWT.
+    public boolean extractMustChangePassword(String token) {
+        Boolean value = extractClaim(
+                token,
+                claims -> claims.get("mustChangePassword", Boolean.class)
+        );
+
+        return Boolean.TRUE.equals(value);
     }
 
     public <T> T extractClaim(

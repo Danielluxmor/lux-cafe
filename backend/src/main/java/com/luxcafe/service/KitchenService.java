@@ -24,7 +24,7 @@ public class KitchenService {
         this.notificationService = notificationService;
     }
 
-    // GET PENDING ITEMS FROM ACTIVE ORDERS
+    // GET ALL PENDING KITCHEN ITEMS
     @Transactional(readOnly = true)
     public List<OrderItem> getPendingItems() {
 
@@ -35,7 +35,7 @@ public class KitchenService {
                 );
     }
 
-    // GET PREPARING ITEMS FROM ACTIVE ORDERS
+    // GET ALL PREPARING KITCHEN ITEMS
     @Transactional(readOnly = true)
     public List<OrderItem> getPreparingItems() {
 
@@ -72,7 +72,7 @@ public class KitchenService {
         return orderItemRepository.save(item);
     }
 
-    // MARK FOOD ITEM AS READY AND NOTIFY WAITERS
+    // MARK FOOD AS READY
     @Transactional
     public OrderItem markReady(Long itemId) {
 
@@ -97,13 +97,13 @@ public class KitchenService {
 
         OrderItem savedItem = orderItemRepository.save(item);
 
-        // CREATE NOTIFICATIONS FOR ACTIVE WAITERS
+        // NOTIFY WAITER THAT FOOD IS READY
         notificationService.createFoodReadyNotifications(savedItem);
 
         return savedItem;
     }
 
-    // FIND ORDER ITEM BY ID
+    // FIND ORDER ITEM
     private OrderItem getOrderItem(Long itemId) {
 
         return orderItemRepository.findById(itemId)

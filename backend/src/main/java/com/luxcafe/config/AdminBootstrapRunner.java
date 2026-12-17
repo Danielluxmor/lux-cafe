@@ -10,6 +10,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import java.util.UUID;
+
 @Component
 @ConditionalOnProperty(
     name = "app.admin.bootstrap.enabled",
@@ -37,6 +39,24 @@ public class AdminBootstrapRunner implements CommandLineRunner {
         this.passwordEncoder = passwordEncoder;
     }
 
+    // Generate a unique Admin employee ID
+    private String generateEmployeeId() {
+
+        String employeeId;
+
+        do {
+            String uniqueCode = UUID.randomUUID()
+                    .toString()
+                    .replace("-", "")
+                    .toUpperCase();
+
+            employeeId = "LUX-ADM-" + uniqueCode;
+
+        } while (staffUserRepository.existsByEmployeeId(employeeId));
+
+        return employeeId;
+    }
+
     @Override
     public void run(String... args) {
 
@@ -47,16 +67,21 @@ public class AdminBootstrapRunner implements CommandLineRunner {
 
         StaffUser admin = new StaffUser();
 
+        admin.setEmployeeId(generateEmployeeId());
         admin.setFullName(adminName);
-        admin.setEmail(adminEmail);
+        admin.setEmail(adminEmail.trim().toLowerCase());
+
         admin.setPassword(
             passwordEncoder.encode(adminPassword)
         );
+
         admin.setRole(UserRole.ADMIN);
         admin.setActive(true);
 
         staffUserRepository.save(admin);
 
-        System.out.println("Initial ADMIN account created successfully.");
+        System.out.println(
+            "Initial ADMIN account created successfully."
+        );
     }
 }

@@ -5,7 +5,11 @@ import com.luxcafe.enums.UserRole;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Size;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class StaffCreateRequest {
 
@@ -22,6 +26,15 @@ public class StaffCreateRequest {
 
     @NotNull(message = "Role is required")
     private UserRole role;
+
+    private String phoneNumber;
+
+    private String department;
+
+    private LocalDate joiningDate;
+
+    @DecimalMin(value = "0.0", message = "Salary cannot be negative")
+    private BigDecimal monthlySalary;
 
     public StaffCreateRequest() {
     }
@@ -56,5 +69,37 @@ public class StaffCreateRequest {
 
     public void setRole(UserRole role) {
         this.role = role;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
+    }
+
+    public LocalDate getJoiningDate() {
+        return joiningDate;
+    }
+
+    public void setJoiningDate(LocalDate joiningDate) {
+        this.joiningDate = joiningDate;
+    }
+
+    public BigDecimal getMonthlySalary() {
+        return monthlySalary;
+    }
+
+    public void setMonthlySalary(BigDecimal monthlySalary) {
+        this.monthlySalary = monthlySalary;
     }
 }
